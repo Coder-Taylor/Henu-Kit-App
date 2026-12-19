@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HENU Kit 卡片物理方案对比</title>
+  <style>
+    :root { --paper:#f2f0ea; --white:#fff; --ink:#161513; --muted:#6e6964; --orange:#ff4d00; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,system-ui,"Noto Sans SC",sans-serif; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.55; background-image:linear-gradient(rgba(22,21,19,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(22,21,19,.06) 1px,transparent 1px); background-size:32px 32px; }
+    main { position:relative; width:min(100% - 56px, 900px); margin:auto; padding:26px 0 42px; }
+    header { display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; font-size:24px; } .brand b { color:var(--orange); padding:0 .25em; }
+    .eyebrow { margin-top:42px; font:11px ui-monospace,monospace; color:var(--muted); letter-spacing:.12em; }
+    h1 { margin:7px 0 8px; font-size:clamp(28px,5vw,40px); letter-spacing:-.05em; }
+    .lead { max-width:650px; margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:28px; }
+    .demo { min-height:330px; padding:16px; background:rgba(255,255,255,.62); border:1px solid rgba(22,21,19,.14); }
+    .demo h2 { margin:0; font-size:18px; } .demo p { margin:5px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+    .stage { height:215px; display:grid; place-items:center; perspective:1000px; }
+    .object { position:relative; width:190px; height:120px; transform-style:preserve-3d; transition:transform 680ms cubic-bezier(.22,.61,.36,1), filter 680ms ease; }
+    .face { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:15px; background:var(--white); border:1px solid rgba(22,21,19,.16); backface-visibility:hidden; transform-style:preserve-3d; }
+    .back { transform:rotateY(180deg); background:var(--ink); color:var(--paper); }
+    .index { font:10px ui-monospace,monospace; color:var(--muted); } .back .index { color:rgba(242,240,234,.64); }
+    .title { font-size:20px; font-weight:800; } .status { font-size:12px; color:var(--muted); } .back .status { color:rgba(242,240,234,.72); }
+    .rule { width:34px; height:4px; background:var(--orange); }
+    .book .object { transform-origin:left center; width:175px; border-radius:3px 12px 12px 3px; }
+    .book .face { border-radius:3px 12px 12px 3px; }
+    .wind .object { transform-origin:center center; }
+    .sign .object { transform-origin:center bottom; height:112px; }
+    .sign .back { transform:rotateX(180deg); }
+    .sign .object { transform-style:preserve-3d; }
+    .sign .base { position:absolute; bottom:-18px; left:50%; width:72px; height:12px; transform:translateX(-50%); background:var(--ink); }
+    .demo.play.index-card .object { animation:indexFlip 2.7s cubic-bezier(.2,.72,.2,1) both; }
+    .demo.play.book .object { animation:bookFlip 2.8s cubic-bezier(.2,.72,.2,1) both; }
+    .demo.play.wind .object { animation:windFlip 3s cubic-bezier(.2,.72,.2,1) both; }
+    .demo.play.sign .object { animation:signFlip 2.7s cubic-bezier(.2,.72,.2,1) both; }
+    @keyframes indexFlip {
+      0% { transform:translateY(0) rotateZ(0) rotateY(0); filter:none; }
+      25% { transform:translateY(-3px) rotateZ(var(--z,0deg)) rotateY(92deg); filter:drop-shadow(9px 12px 12px rgba(22,21,19,.18)); }
+      42%,60% { transform:translateY(-3px) rotateZ(var(--z,0deg)) rotateY(180deg); filter:drop-shadow(9px 12px 12px rgba(22,21,19,.18)); }
+      68% { transform:translateY(-2px) rotateZ(calc(var(--z,0deg) * .5)) rotateY(194deg); }
+      76% { transform:translateY(0) rotateZ(0) rotateY(356deg); filter:drop-shadow(6px 8px 9px rgba(22,21,19,.12)); }
+      84% { transform:rotateY(363deg); }
+      100% { transform:none; filter:none; }
+    }
+    @keyframes bookFlip {
+      0% { transform:rotateY(0); filter:none; }
+      26% { transform:rotateY(96deg) rotateZ(var(--z,0deg)); filter:drop-shadow(11px 13px 13px rgba(22,21,19,.19)); }
+      43%,60% { transform:rotateY(180deg) rotateZ(var(--z,0deg)); filter:drop-shadow(11px 13px 13px rgba(22,21,19,.19)); }
+      70% { transform:rotateY(188deg) rotateZ(calc(var(--z,0deg) * .4)); }
+      80% { transform:rotateY(358deg); filter:drop-shadow(6px 8px 9px rgba(22,21,19,.12)); }
+      88% { transform:rotateY(362deg); }
+      100% { transform:none; filter:none; }
+    }
+    @keyframes windFlip {
+      0% { transform:rotateZ(0) rotateY(0); filter:none; }
+      12% { transform:rotateZ(-1.2deg) rotateY(12deg) translateX(-2px); }
+      34% { transform:rotateZ(.8deg) rotateY(102deg) translateX(2px); filter:drop-shadow(10px 13px 13px rgba(22,21,19,.18)); }
+      45%,61% { transform:rotateZ(-.35deg) rotateY(180deg) translateX(1px); filter:drop-shadow(10px 13px 13px rgba(22,21,19,.18)); }
+      70% { transform:rotateZ(.25deg) rotateY(192deg); }
+      82% { transform:rotateZ(0) rotateY(357deg); filter:drop-shadow(6px 8px 9px rgba(22,21,19,.12)); }
+      90% { transform:rotateY(362deg); }
+      100% { transform:none; filter:none; }
+    }
+    @keyframes signFlip {
+      0% { transform:rotateX(0); filter:none; }
+      27% { transform:rotateX(94deg); filter:drop-shadow(8px 11px 11px rgba(22,21,19,.18)); }
+      44%,60% { transform:rotateX(180deg); filter:drop-shadow(8px 11px 11px rgba(22,21,19,.18)); }
+      70% { transform:rotateX(188deg); }
+      80% { transform:rotateX(358deg); filter:drop-shadow(5px 7px 8px rgba(22,21,19,.12)); }
+      89% { transform:rotateX(362deg); }
+      100% { transform:none; filter:none; }
+    }
+    .actions { display:flex; gap:8px; margin-top:8px; }
+    button { border:1px solid var(--ink); background:var(--white); color:var(--ink); min-height:36px; padding:0 12px; font:12px ui-monospace,monospace; cursor:pointer; }
+    button:hover { background:var(--ink); color:var(--paper); }
+    .legend { margin-top:20px; color:var(--muted); font-size:12px; line-height:1.7; }
+    @media (max-width:720px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="brand">HENU <b>·</b> KIT</div><div>方案对比</div></header>
+  <div class="eyebrow">PHYSICAL MOTION / CARD REVEAL</div>
+  <h1>哪一种更像现实中的翻转？</h1>
+  <p class="lead">四个方案都保证背面文字正向。点击每个方案下方的按钮单独播放，观察中段的透视、阴影和回位方式。</p>
+  <section class="grid">
+    <article class="demo playable index-card" data-kind="index-card"><h2>索引卡片</h2><p>像抽认卡一样绕竖轴翻面，动作稳定，最适合首页入口。</p><div class="stage"><div class="object"><div class="face"><span class="index">02 / FRONT</span><strong class="title">资料库</strong><span class="rule"></span></div><div class="face back"><span class="index">02 / NOTE</span><strong class="title">一条短提示</strong><span class="status">背面文字保持正向</span></div></div></div><div class="actions"><button data-play="index-card">播放</button></div></article>
+    <article class="demo playbook book" data-kind="book"><h2>书页</h2><p>一侧像书脊一样固定，另一侧翻过去，质感最强，开发量也最高。</p><div class="stage"><div class="object"><div class="face"><span class="index">03 / FRONT</span><strong class="title">美食榜</strong><span class="rule"></span></div><div class="face back"><span class="index">03 / NOTE</span><strong class="title">今天换个口味</strong><span class="status">像翻过一页纸</span></div></div></div><div class="actions"><button data-play="book">播放</button></div></article>
+    <article class="demo playwind wind" data-kind="wind"><h2>微风纸片</h2><p>先轻轻晃动，再被风带过一面，生命感明显，存在感也更强。</p><div class="stage"><div class="object"><div class="face"><span class="index">04 / FRONT</span><strong class="title">校园互助</strong><span class="rule"></span></div><div class="face back"><span class="index">04 / NOTE</span><strong class="title">附近有新消息</strong><span class="status">翻后轻轻停住</span></div></div></div><div class="actions"><button data-play="wind">播放</button></div></article>
+    <article class="demo playsign sign" data-kind="sign"><h2>桌面小牌</h2><p>像桌上的小牌沿底边翻过去，动作简洁，边界最清楚。</p><div class="stage"><div class="object"><div class="face"><span class="index">05 / FRONT</span><strong class="title">求职雷达</strong><span class="rule"></span></div><div class="face back"><span class="index">05 / NOTE</span><strong class="title">留意一个机会</strong><span class="status">底边作为铰链</span></div><div class="base"></div></div></div><div class="actions"><button data-play="sign">播放</button></div></article>
+  </section>
+  <p class="legend">我的建议是索引卡片作为基础方案，再借用书页的阴影和轻微弯曲感。微风只保留为翻完后的 1°～2°小摆动，不让它成为卡片自动翻面的理由。</p>
+</main>
+<script>
+  const demos=[...document.querySelectorAll('.demo')];
+  function play(kind){
+    const demo=document.querySelector(`[data-kind="${kind}"]`); if(!demo) return;
+    demos.forEach(d=>d.classList.remove('play'));
+    demo.style.setProperty('--z', `${(Math.random()<.5?-1:1)*(0.2+Math.random()*.5)}deg`);
+    demo.classList.add('play');
+    setTimeout(()=>demo.classList.remove('play'), 3400);
+  }
+  document.querySelectorAll('button[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
+</script>
+</body>
+</html>

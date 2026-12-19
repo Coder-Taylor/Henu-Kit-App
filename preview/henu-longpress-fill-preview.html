@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HENU Kit 长按填充 A/B 预览</title>
+  <style>
+    :root{--paper:#f2f0ea;--ink:#161513;--muted:#6e6964;--orange:#ff4d00}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans SC",sans-serif}
+    main{width:min(100% - 40px,780px);margin:auto;padding:28px 0 48px}.eyebrow{font:11px ui-monospace,monospace;color:var(--muted);letter-spacing:.14em}
+    h1{font-size:clamp(28px,6vw,42px);letter-spacing:-.05em;margin:8px 0}.lead{color:var(--muted);font-size:14px;line-height:1.7}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}.sample{min-height:330px;padding:18px;background:#fff;border:1px solid rgba(22,21,19,.15);display:flex;flex-direction:column;justify-content:space-between}
+    .label{font:11px ui-monospace,monospace;color:var(--muted)}.scene{display:grid;place-items:center;height:230px;position:relative}.scene:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(22,21,19,.15);border-radius:50%}
+    .energy{width:190px;height:190px;border-radius:50%;position:relative;z-index:1;box-shadow:0 10px 26px rgba(22,21,19,.14);transition:width .7s,height .7s}
+    .a{background:radial-gradient(circle at center,rgba(255,104,24,.88) 0,rgba(255,132,52,.72) 34%,rgba(255,190,126,.38) 100%)}
+    .b{background:radial-gradient(circle at center,rgba(255,104,24,.78) 0,rgba(255,132,52,.52) 34%,rgba(255,190,126,0) 100%)}
+    .range{width:100%;accent-color:var(--orange)}.caption{color:var(--muted);font-size:12px;line-height:1.6}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.sample{min-height:300px}}
+  </style>
+</head>
+<body><main>
+  <div class="eyebrow">LONG PRESS / FILL A-B</div><h1>长按能量填充</h1>
+  <p class="lead">两种颜色方向共用同一个单圆动画。实际 Android 采用 A，圆心更深，向外过渡为淡橙，拇指挡住中心时仍能看见进度。</p>
+  <input class="range" id="progress" type="range" min="0" max="100" value="72">
+  <div class="grid">
+    <section class="sample"><div class="label">A / 深橙中心 → 淡橙边缘</div><div class="scene"><div class="energy a" id="a"></div></div><div class="caption">填充区域保持不透明，外缘柔和，适合实际蓄力反馈。</div></section>
+    <section class="sample"><div class="label">B / 深橙中心 → 透明边缘</div><div class="scene"><div class="energy b" id="b"></div></div><div class="caption">外缘逐渐消失，视觉更轻，但在明亮背景上不如 A 稳定。</div></section>
+  </div>
+</main><script>
+  const range=document.querySelector('#progress');
+  function render(){const p=Number(range.value)/100;for(const el of document.querySelectorAll('.energy')){el.style.width=`${90+100*p}px`;el.style.height=`${90+100*p}px`}}
+  range.addEventListener('input',render);render();
+</script></body></html>

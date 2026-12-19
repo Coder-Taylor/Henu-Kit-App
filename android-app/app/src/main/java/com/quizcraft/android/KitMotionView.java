@@ -207,6 +207,7 @@ public final class KitMotionView extends View {
         if (!clock.isRunning()) return false;
         super.performClick();
         vibrateOnTap();
+        KitFeedback.play(getContext(), KitFeedback.Cue.TAP);
         track.boost(SystemClock.elapsedRealtime());
         showCelebrationIfNeeded();
         invalidate();
@@ -250,6 +251,7 @@ public final class KitMotionView extends View {
         if (!orangeRainActive) clearFeedbackOverlay();
         if (charging) {
             vibrateOnLongRelease();
+            KitFeedback.play(getContext(), KitFeedback.Cue.RELEASE);
             showCelebrationIfNeeded();
         }
         resetLongPressState(false);
@@ -259,6 +261,10 @@ public final class KitMotionView extends View {
     private void showCelebrationIfNeeded() {
         if (track.celebration != KitTrack.CELEBRATION_SECONDS
                 || !(getRootView() instanceof ViewGroup root)) return;
+        // A rapid sequence of double taps can reach the next celebration
+        // before the previous overlay has finished. Remove the old overlay
+        // first so the root overlay never accumulates stale views.
+        if (celebration != null) clearCelebration();
         bigCelebrationCount++;
         if (bigCelebrationCount >= 1) {
             dinoInviteVisible = true;
@@ -270,6 +276,7 @@ public final class KitMotionView extends View {
         updateCelebration();
         host.getOverlay().add(celebration);
         vibrateOnCelebration();
+        KitFeedback.play(getContext(), KitFeedback.Cue.CELEBRATION);
     }
 
     private void startFeedback(int type, float x, float y) {
@@ -330,6 +337,7 @@ public final class KitMotionView extends View {
                     if (!chargeReadyVibrated && chargeReadyAge >= .05f) {
                         chargeReadyVibrated = true;
                         vibrateOnChargeReady();
+                        KitFeedback.play(getContext(), KitFeedback.Cue.CHARGE);
                     }
                 }
             }
@@ -811,11 +819,13 @@ public final class KitMotionView extends View {
                 float charge = exponentialFill(Math.min(1, dinoFeedbackAge / .72f));
                 dinoJump(charge);
                 vibrateOnChargeReady();
+                KitFeedback.play(getContext(), KitFeedback.Cue.RELEASE);
                 // A long-press indicator belongs to the hold and disappears on release.
                 dinoFeedbackType = 0;
             } else {
                 dinoJump(0);
                 vibrateOnTap();
+                KitFeedback.play(getContext(), KitFeedback.Cue.TAP);
             }
         } else if (action == MotionEvent.ACTION_CANCEL) {
             removeCallbacks(dinoLongPress);
@@ -1229,11 +1239,13 @@ public final class KitMotionView extends View {
         if (amount > 0) {
             float fillRadius = Math.max(dinoDp(1), outer * amount);
             feedbackPaint.setStyle(Paint.Style.FILL);
+            // Recommended A treatment. Energy starts as a clear deep orange at
+            // the thumb-hidden centre, then softens toward a pale orange edge.
             feedbackPaint.setShader(new RadialGradient(x, y, fillRadius,
-                    new int[]{Color.argb(77, 255, 178, 104),
-                            Color.argb(126, 255, 178, 104),
-                            Color.argb(225, 255, 104, 24)},
-                    new float[]{0f, .24f, 1f}, Shader.TileMode.CLAMP));
+                    new int[]{Color.argb(225, 255, 104, 24),
+                            Color.argb(182, 255, 132, 52),
+                            Color.argb(96, 255, 190, 126)},
+                    new float[]{0f, .34f, 1f}, Shader.TileMode.CLAMP));
             feedbackPaint.setAlpha(255);
             canvas.drawCircle(x, y, fillRadius, feedbackPaint);
             feedbackPaint.setShader(null);

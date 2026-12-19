@@ -64,6 +64,30 @@ public final class SettingsScreen {
         page.addView(card);
         UiKit.revealScale(card, 80);
 
+        LinearLayout soundCard = UiKit.column(context, 12);
+        soundCard.setBackground(UiKit.background(UiKit.PAPER_RAISED, UiKit.LINE, 0, 0, context));
+        LinearLayout soundRow = UiKit.row(context);
+        TextView soundLabel = UiKit.text(context, "声音反馈", 17, UiKit.INK, true);
+        soundRow.addView(soundLabel, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView soundToggle = UiKit.mono(context, "", 12, UiKit.ACCENT_TEXT);
+        soundRow.addView(soundToggle);
+        soundCard.addView(soundRow);
+        TextView soundHint = UiKit.text(context,
+                "默认关闭。打开后，平板或无震动设备会用轻量提示音补充点击、蓄力和大彩蛋反馈。",
+                13, UiKit.MUTED, false);
+        soundCard.addView(soundHint);
+        Runnable renderSound = () -> soundToggle.setText(
+                FeedbackSettings.isSoundEnabled(context) ? "已开启" : "已关闭");
+        soundCard.setOnClickListener(v -> {
+            FeedbackSettings.setSoundEnabled(context, !FeedbackSettings.isSoundEnabled(context));
+            renderSound.run();
+            KitFeedback.play(context, KitFeedback.Cue.TAP);
+        });
+        UiKit.pressable(soundCard);
+        renderSound.run();
+        page.addView(soundCard);
+        UiKit.revealScale(soundCard, 100);
+
         TextView releaseSection = UiKit.mono(context, "VERSION / CHANGELOG", 11, UiKit.MUTED);
         UiKit.margin(releaseSection, context, 0, 28, 0, 8);
         page.addView(releaseSection);
@@ -79,7 +103,11 @@ public final class SettingsScreen {
         UiKit.margin(logTitle, context, 0, 10, 0, 0);
         releaseCard.addView(logTitle);
         TextView log = UiKit.text(context,
-                "• 长按 150ms 即进入蓄力，未达到阈值时用小型按下提示\n"
+                "• 3.7.000 首页按手机、平板竖屏和横屏自适应布局，主卡显示上次访问模块\n"
+                        + "• 小卡片随机抛掷 2～3 圈，中间一圈减速，背面停留后带回弹回正\n"
+                        + "• 登录复用 HENU Kit 真实 WebView 页面，沿用 CSRF 和 HttpOnly Cookie 会话\n"
+                        + "• 声音反馈单独开关，默认关闭，补充无震动设备的提示\n"
+                        + "• 长按 150ms 即进入蓄力，未达到阈值时用小型按下提示\n"
                         + "• FULL ENERGY 完成后双环从外环向外扩散并淡出\n"
                         + "• 长按填充采用分段指数曲线，中心从 30% 透明度起步\n"
                         + "• 每次按下清空上一轮长按状态，避免相邻长按串状态\n"
@@ -103,14 +131,16 @@ public final class SettingsScreen {
         UiKit.margin(historyTitle, context, 0, 10, 0, 0);
         releaseCard.addView(historyTitle);
         String historyPreviewText =
-                "v3.6.000  长按满能量和释放震动、底栏滑动动画、作者反馈入口\n"
+                "v3.7.000  响应式工作台、真实登录会话、卡片抛掷和声音反馈\n"
+                        + "v3.6.001  修复连续双击时彩蛋覆盖层重复和状态叠加\n"
+                        + "v3.6.000  长按满能量和释放震动、底栏滑动动画、作者反馈入口\n"
                         + "v3.5.000  扩大障碍随机范围，新增 40 个小彩蛋，大彩蛋长震动\n"
-                        + "v3.4.015  建筑物随机大小、小恐龙边界同步、单击小跳保留低障碍通行\n"
+                        + "v3.4.015  建筑物随机大小、小恐龙边界同步、单击小跳保留低障碍通行";
+        String historyFullText = historyPreviewText + "\n"
                         + "v3.4.014  单击小跳降低、满能量倍率提高、填充映射更明显\n"
                         + "v3.4.013  分段指数临界点调整到 3/10 并保持速度连续\n"
                         + "v3.4.012  FULL ENERGY 双环扩散、分段指数填充、中心 30% 透明度\n"
-                        + "v3.4.011  单一外环、中心透明向外填充、长按状态隔离";
-        String historyFullText = historyPreviewText + "\n"
+                        + "v3.4.011  单一外环、中心透明向外填充、长按状态隔离\n"
                         + "v3.4.010  150ms 长按判定、去掉内圈边界、厚填充呼吸带\n"
                         + "v3.4.009  满能量外环向外扩散并收回，收回更快\n"
                         + "v3.4.008  按下立即显示、指数填充和非对称呼吸\n"

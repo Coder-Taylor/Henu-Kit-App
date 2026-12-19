@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HENU Kit 纸片浮起翻转预览</title>
+  <style>
+    :root { --paper:#f2f0ea; --white:#fff; --ink:#161513; --muted:#6e6964; --orange:#ff4d00; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family:Inter,system-ui,"Noto Sans SC",sans-serif; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.56; background-image:linear-gradient(rgba(22,21,19,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(22,21,19,.06) 1px,transparent 1px); background-size:32px 32px; }
+    main { position:relative; width:min(100% - 48px, 720px); margin:auto; padding:26px 0 46px; }
+    header { display:flex; justify-content:space-between; align-items:center; height:48px; }
+    .brand { font-size:24px; font-weight:800; } .brand b { color:var(--orange); padding:0 .25em; }
+    .eyebrow { margin-top:42px; color:var(--muted); font:11px ui-monospace,monospace; letter-spacing:.12em; }
+    h1 { margin:7px 0 8px; font-size:clamp(28px,6vw,42px); letter-spacing:-.05em; line-height:1.05; }
+    .lead { max-width:620px; margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .scene { position:relative; height:360px; margin-top:30px; display:grid; place-items:center; perspective:900px; }
+    .ground { position:absolute; width:260px; height:170px; border:1px solid rgba(22,21,19,.12); background:rgba(255,255,255,.55); transform:rotateX(58deg) translateY(54px); transform-origin:center bottom; }
+    .ground:after { content:"KIT / HOME"; position:absolute; left:16px; bottom:12px; color:rgba(22,21,19,.18); font:10px ui-monospace,monospace; }
+    .shadow { position:absolute; width:190px; height:112px; border-radius:50%; background:rgba(22,21,19,.22); filter:blur(12px); transform:translate3d(0,48px,0) scale(.92); opacity:.23; will-change:transform,opacity; }
+    .paper-wrap { position:relative; width:190px; height:120px; transform-style:preserve-3d; will-change:transform; }
+    .paper { --wobble:0deg; --tilt:0deg; position:absolute; inset:0; transform-style:preserve-3d; transform-origin:center center; will-change:transform; backface-visibility:hidden; }
+    .paper:before { content:""; position:absolute; inset:1px; background:#e6e0d6; border:1px solid rgba(22,21,19,.13); transform:translate3d(2px,2px,-3px); backface-visibility:hidden; }
+    .face { position:absolute; inset:0; padding:16px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid rgba(22,21,19,.17); background:var(--white); backface-visibility:hidden; transform-style:preserve-3d; }
+    .back { transform:rotateY(180deg); background:var(--ink); color:var(--paper); }
+    .index { color:var(--muted); font:10px ui-monospace,monospace; } .back .index { color:rgba(242,240,234,.64); }
+    .title { font-size:21px; font-weight:800; letter-spacing:-.04em; } .status { color:var(--muted); font-size:12px; } .back .status { color:rgba(242,240,234,.72); }
+    .bar { width:34px; height:4px; background:var(--orange); }
+    .scene.play .paper-wrap.one { animation:liftOne 3.35s cubic-bezier(.18,.72,.2,1) both; }
+    .scene.play .paper-wrap.two { animation:liftTwo 4.15s cubic-bezier(.18,.72,.2,1) both; }
+    .scene.play .paper.one { animation:spinOne 3.35s linear both; }
+    .scene.play .paper.two { animation:spinTwo 4.15s linear both; }
+    .scene.play .shadow.one { animation:shadowOne 3.35s cubic-bezier(.18,.72,.2,1) both; }
+    .scene.play .shadow.two { animation:shadowTwo 4.15s cubic-bezier(.18,.72,.2,1) both; }
+    @keyframes liftOne {
+      0%,100% { transform:translate3d(0,0,0) scale(1); }
+      16% { transform:translate3d(0,-8px,18px) scale(1.02); }
+      43%,58% { transform:translate3d(0,-30px,66px) scale(1.08); }
+      78% { transform:translate3d(0,-11px,25px) scale(1.025); }
+      88% { transform:translate3d(0,2px,2px) scale(1); }
+      94% { transform:translate3d(0,-1px,0) scale(1); }
+    }
+    @keyframes spinOne {
+      0% { transform:rotateZ(0) rotateY(0); animation-timing-function:ease-out; }
+      16% { transform:rotateZ(-1deg) rotateY(22deg); animation-timing-function:linear; }
+      78% { transform:rotateZ(1deg) rotateY(324deg); animation-timing-function:cubic-bezier(.2,.72,.2,1); }
+      88% { transform:rotateZ(-.4deg) rotateY(365deg); }
+      94% { transform:rotateZ(0) rotateY(358deg); }
+      100% { transform:rotateZ(0) rotateY(360deg); }
+    }
+    @keyframes liftTwo {
+      0%,100% { transform:translate3d(0,0,0) scale(1); }
+      14% { transform:translate3d(0,-8px,18px) scale(1.02); }
+      42%,58% { transform:translate3d(0,-34px,78px) scale(1.1); }
+      78% { transform:translate3d(0,-13px,30px) scale(1.04); }
+      88% { transform:translate3d(0,2px,2px) scale(1); }
+      94% { transform:translate3d(0,-1px,0) scale(1); }
+    }
+    @keyframes spinTwo {
+      0% { transform:rotateZ(0) rotateY(0); animation-timing-function:ease-out; }
+      14% { transform:rotateZ(-1deg) rotateY(20deg); animation-timing-function:linear; }
+      78% { transform:rotateZ(1deg) rotateY(640deg); animation-timing-function:cubic-bezier(.2,.72,.2,1); }
+      88% { transform:rotateZ(-.4deg) rotateY(725deg); }
+      94% { transform:rotateZ(0) rotateY(718deg); }
+      100% { transform:rotateZ(0) rotateY(720deg); }
+    }
+    @keyframes shadowOne {
+      0%,100% { transform:translate3d(0,48px,0) scale(.92); opacity:.23; }
+      25% { transform:translate3d(0,68px,0) scale(.68); opacity:.34; }
+      48% { transform:translate3d(0,82px,0) scale(.56); opacity:.4; }
+      75% { transform:translate3d(0,61px,0) scale(.76); opacity:.3; }
+      88% { transform:translate3d(0,48px,0) scale(.94); opacity:.22; }
+    }
+    @keyframes shadowTwo {
+      0%,100% { transform:translate3d(0,48px,0) scale(.92); opacity:.23; }
+      25% { transform:translate3d(0,72px,0) scale(.62); opacity:.36; }
+      50% { transform:translate3d(0,86px,0) scale(.5); opacity:.43; }
+      78% { transform:translate3d(0,62px,0) scale(.75); opacity:.3; }
+      90% { transform:translate3d(0,48px,0) scale(.94); opacity:.22; }
+    }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:18px; }
+    button { min-height:38px; padding:0 13px; border:1px solid var(--ink); background:var(--white); color:var(--ink); cursor:pointer; font:12px ui-monospace,monospace; }
+    button.primary { color:var(--paper); background:var(--ink); }
+    .hint { margin:17px 0 0; color:var(--muted); font-size:12px; line-height:1.7; }
+    .reference { margin-top:22px; padding-top:16px; border-top:1px solid rgba(22,21,19,.14); color:var(--muted); font-size:12px; line-height:1.7; }
+    @media (max-width:520px) { main { width:min(100% - 40px,720px); } .scene { transform:scale(.9); margin-top:12px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="brand">HENU <b>·</b> KIT</div><div>纸片浮起</div></header>
+  <div class="eyebrow">PAPER LIFT / AIR REVEAL</div>
+  <h1>像一张纸被气流掀起</h1>
+  <p class="lead">卡片先离开纸面，像抛硬币一样获得向上的初速度和旋转惯性。它经过顶点后按重力回落，落下时带着一点回摆。</p>
+  <div class="scene" id="scene"><div class="ground"></div><div class="shadow one"></div><div class="paper-wrap"><div class="paper one"><div class="face"><span class="index">02 / FRONT</span><strong class="title">资料库</strong><span class="bar"></span></div><div class="face back"><span class="index">02 / NOTE</span><strong class="title">一条短提示</strong><span class="status">文字始终保持正向</span></div></div></div></div>
+  <div class="controls"><button class="primary" data-turn="2">抛两圈</button><button data-turn="3">抛三圈</button><button data-turn="random">随机 2～3 圈</button></div>
+  <p class="hint">现在只保留两圈和三圈。三圈时中间一圈会稍微慢下来，落地会有轻压、回弹和稳定过程。</p>
+  <p class="reference">这里采用硬质薄卡片的抛起轨迹。卡片本身保持平整，只用很薄的侧边和轻微落地阴影表现实体感。</p>
+</main>
+<script>
+  const scene=document.querySelector('#scene');
+  let frame=0;
+  function playCoinToss(turns){
+    cancelAnimationFrame(frame);
+    const paper=scene.querySelector('.paper');
+    const wrap=scene.querySelector('.paper-wrap');
+    const shadow=scene.querySelector('.shadow');
+    const direction=Math.random()<.5?-1:1;
+    // Keep the per-turn speed stable. Extra turns lengthen the flight.
+    const duration=540*turns;
+    const landing=260;
+    const height=72 + Math.random()*8;
+    const drift=direction*(2+Math.random()*6);
+    const wobble=direction*(0.6+Math.random()*1.5);
+    const tilt=(Math.random()-.5)*4;
+    const total=turns*360;
+    paper.style.setProperty('--wobble', `${wobble}deg`);
+    paper.style.setProperty('--tilt', `${tilt}deg`);
+    paper.style.transformOrigin=`${46+Math.random()*8}% ${46+Math.random()*8}%`;
+    const started=performance.now();
+    function tick(now){
+      const elapsed=now-started;
+      const p=Math.min(elapsed/duration,1);
+      let lift, z, angle, roll, scaleX=1, scaleY=1, shadowY=48, shadowScale=.92, shadowOpacity=.23;
+      if (p < 1) {
+        lift=-height*4*p*(1-p);
+        z=height*.82*4*p*(1-p);
+        // Three turns get a soft slowdown around the middle pass, while the
+        // angle remains continuous at both ends.
+        const spinP=turns===3 ? p + .28*Math.sin(2*Math.PI*p)/(2*Math.PI) : p;
+        angle=total*spinP;
+        roll=wobble*Math.sin(Math.PI*p*2)+tilt*Math.sin(Math.PI*p);
+        const arc=Math.max(0,-lift/height);
+        shadowY=48+arc*34;
+        shadowScale=.92-arc*.38;
+        shadowOpacity=.23+arc*.2;
+      } else {
+        const q=Math.min((elapsed-duration)/landing,1);
+        const rebound=Math.sin(Math.PI*q)*(1-q);
+        lift=-7*rebound;
+        z=0;
+        angle=total + 4*rebound;
+        roll=tilt*(1-q)+wobble*.3*Math.sin(2*Math.PI*q)*(1-q);
+        const compression=q<.4 ? Math.sin(Math.PI*q/.4) : 0;
+        scaleX=1+compression*.035;
+        scaleY=1-compression*.06;
+        shadowY=48+rebound*8;
+        shadowScale=.92+rebound*.12;
+        shadowOpacity=.23+rebound*.12;
+      }
+      const arc=Math.max(0, -lift/height);
+      const scale=1+arc*.075;
+      wrap.style.transform=`translate3d(${drift*arc}px,${lift}px,${z}px) scale(${scale*scaleX},${scale*scaleY})`;
+      paper.style.transform=`rotateY(${angle}deg) rotateZ(${roll}deg) rotateX(${tilt*Math.sin(Math.PI*p)}deg)`;
+      shadow.style.transform=`translate3d(0,${shadowY}px,0) scale(${shadowScale})`;
+      shadow.style.opacity=String(shadowOpacity);
+      if (elapsed < duration+landing) frame=requestAnimationFrame(tick);
+      else {
+        wrap.style.transform='none'; paper.style.transform=`rotateY(${total}deg)`;
+        shadow.style.transform='translate3d(0,48px,0) scale(.92)'; shadow.style.opacity='.23';
+      }
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  document.querySelectorAll('[data-turn]').forEach(button=>button.onclick=()=>{
+    const turns=button.dataset.turn==='random' ? 2+Math.floor(Math.random()*2) : Number(button.dataset.turn);
+    playCoinToss(turns);
+  });
+</script>
+</body>
+</html>
+

@@ -176,6 +176,11 @@ public final class WebModuleController {
         @Override public void onPageFinished(WebView view, String url) {
             listener.onLoading(false);
             refresh.setRefreshing(false);
+            if (currentPath.startsWith("/api/v1/auth") || "/account".equals(Uri.parse(url).getPath())) {
+                // Make the WebView session durable before the user returns to
+                // the native workbench or rotates the device.
+                CookieManager.getInstance().flush();
+            }
             // The native shell owns the top-level navigation. This is a temporary
             // compatibility layer until the website's client=android layout lands.
             view.evaluateJavascript("(function(){"

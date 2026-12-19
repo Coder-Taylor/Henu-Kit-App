@@ -2,6 +2,7 @@ package com.quizcraft.android;
 
 import android.app.AlertDialog;
 import android.graphics.Color;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -32,7 +33,6 @@ public class MainActivity extends AppCompatActivity {
     private int globalTouchSlop;
     private BottomNavigation navigation;
     private WebModuleController web;
-    private final AppSession session = new AppSession();
     private UpdateManager updates;
     private final android.os.Handler updateHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable periodicUpdateCheck = new Runnable() {
@@ -59,6 +59,20 @@ public class MainActivity extends AppCompatActivity {
         navigation = new BottomNavigation(this, bottomNav, this::select);
         registerBackHandler();
         showHome();
+    }
+
+    @Override public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        // The manifest keeps the WebView session alive across rotation. Native
+        // surfaces must still be rebuilt so the tablet rail and card canvas use
+        // the new orientation's measurements.
+        if (web != null) {
+            updateBottomNavigationVisibility(true);
+            return;
+        }
+        if ("settings".equals(nativeSubpage)) showSettings();
+        else if ("about".equals(nativeSubpage)) showAbout();
+        else showNativeSelected();
     }
 
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
@@ -162,6 +176,7 @@ public class MainActivity extends AppCompatActivity {
     private void showHome() {
         selected = Module.HOME;
         if (navigation != null) navigation.setSelected(Module.HOME);
+        updateBottomNavigationVisibility(false);
         setMotionVisible(true);
         contentHost.removeAllViews();
         View home = HomeScreen.create(this, this::openRoute);
@@ -171,6 +186,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showHub(Module module) {
         selected = module;
+        updateBottomNavigationVisibility(true);
         setMotionVisible(true);
         contentHost.removeAllViews();
         View hub = ModuleHubScreen.create(this, module, this::openRoute);
@@ -180,11 +196,12 @@ public class MainActivity extends AppCompatActivity {
 
     private void showAccount() {
         selected = Module.ACCOUNT;
+        updateBottomNavigationVisibility(true);
         nativeSubpage = null;
         setMotionVisible(false);
         contentHost.removeAllViews();
         View account = AccountScreen.create(this, new AccountScreen.Listener() {
-            @Override public void login() { session.openLoginPlaceholder(MainActivity.this); }
+            @Override public void login() { openLoginWeb(); }
             @Override public void open(String path) { openRoute(path); }
             @Override public void checkUpdates() { updates.check(true, MainActivity.this::showUpdateDialog); }
         });
@@ -222,12 +239,36 @@ public class MainActivity extends AppCompatActivity {
             showAbout();
             return;
         }
+        if (path.startsWith("/api/v1/auth/login")) {
+            openLoginWeb();
+            return;
+        }
+        if (isRememberableModule(path)) {
+            getSharedPreferences("henu_kit", MODE_PRIVATE)
+                    .edit().putString("last_module", path).apply();
+        }
         selected = groupFor(path);
         navigation.setSelected(selected);
         openWeb(path);
     }
 
+    /** The account page uses the site's real login form so CSRF and HttpOnly
+     * cookies stay owned by the same WebView session as the modules. */
+    private void openLoginWeb() {
+        nativeSubpage = null;
+        selected = Module.ACCOUNT;
+        navigation.setSelected(Module.ACCOUNT);
+        openWeb("/api/v1/auth/login?return_to=/account");
+    }
+
+    private boolean isRememberableModule(String path) {
+        return path.startsWith("/library") || path.startsWith("/practice")
+                || path.startsWith("/food") || path.startsWith("/campus")
+                || path.startsWith("/career");
+    }
+
     private void openWeb(String path) {
+        updateBottomNavigationVisibility(true);
         setMotionVisible(false);
         if (web != null) web.destroy();
         contentHost.removeAllViews();
@@ -298,6 +339,17 @@ public class MainActivity extends AppCompatActivity {
     private void setMotionVisible(boolean visible) {
         motionTrack.setVisibility(visible ? View.VISIBLE : View.GONE);
         motionTrack.setPadding(0, UiKit.dp(this, selected == Module.LEARNING ? 20 : 8), 0, 0);
+    }
+
+    private void updateBottomNavigationVisibility(boolean showForCurrentSurface) {
+        if (bottomNav == null) return;
+        boolean tabletLandscape = getResources().getConfiguration().smallestScreenWidthDp >= 600
+                && getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        // The landscape home screen has its own left rail. Keep the standard
+        // bar for web modules and secondary native pages so navigation never
+        // disappears when the rail is not present.
+        bottomNav.setVisibility(tabletLandscape && !showForCurrentSurface ? View.GONE : View.VISIBLE);
     }
 
     private Module groupFor(String path) {
@@ -428,6 +480,7 @@ public class MainActivity extends AppCompatActivity {
             globalFeedback = null;
         }
         if (web != null) web.destroy();
+        KitFeedback.release();
         super.onDestroy();
     }
 }

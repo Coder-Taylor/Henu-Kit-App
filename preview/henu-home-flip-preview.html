@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HENU Kit 首页卡片翻转预览</title>
+  <style>
+    :root { --paper:#f2f0ea; --white:#fff; --ink:#161513; --muted:#6e6964; --orange:#ff4d00; --line:rgba(22,21,19,.16); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family:Inter,system-ui,"Noto Sans SC",sans-serif; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.6; background-image:linear-gradient(rgba(22,21,19,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(22,21,19,.06) 1px,transparent 1px); background-size:32px 32px; }
+    main { position:relative; width:min(100% - 48px, 700px); margin:0 auto; padding:24px 0 42px; }
+    header { display:flex; align-items:center; justify-content:space-between; height:48px; }
+    .brand { font-weight:800; font-size:25px; letter-spacing:.02em; }
+    .brand b { color:var(--orange); font-weight:800; padding:0 .26em; }
+    .menu { font:18px ui-monospace,monospace; }
+    .intro { margin:42px 0 16px; }
+    .eyebrow { color:var(--muted); font:11px ui-monospace,monospace; letter-spacing:.12em; }
+    h1 { margin:7px 0 0; font-size:clamp(28px,6vw,42px); line-height:1.05; letter-spacing:-.04em; }
+    .sub { margin:10px 0 0; color:var(--muted); font-size:14px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .card { position:relative; min-height:142px; perspective:1200px; cursor:pointer; }
+    .card.primary { grid-column:1/-1; min-height:168px; }
+    .face { position:absolute; inset:0; border:1px solid var(--line); background:var(--white); transform-style:preserve-3d; backface-visibility:hidden; padding:17px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+    .face:after { content:""; position:absolute; right:13px; top:12px; color:var(--ink); opacity:.05; font:24px ui-monospace,monospace; }
+    .back { transform:rotateY(180deg); background:var(--ink); color:var(--paper); }
+    .card .inner { --flip-x:0px; --flip-z:0deg; --flip-lift:0px; transition:transform 880ms cubic-bezier(.22,.61,.36,1), filter 880ms ease; transform-style:preserve-3d; position:absolute; inset:0; will-change:transform; }
+    .card.flip .inner { transform:translate3d(var(--flip-x),var(--flip-lift),0) rotateZ(var(--flip-z)) rotateY(180deg); }
+    .card.turning .inner { filter:drop-shadow(10px 14px 16px rgba(22,21,19,.16)); }
+    .card.settling .inner { animation:returnSettle 880ms cubic-bezier(.22,.61,.36,1) both; filter:drop-shadow(7px 9px 11px rgba(22,21,19,.12)); }
+    @keyframes returnSettle {
+      0% { transform:translate3d(var(--flip-x),var(--flip-lift),0) rotateZ(var(--flip-z)) rotateY(180deg); }
+      56% { transform:translate3d(calc(var(--flip-x) * .4),calc(var(--flip-lift) * .35),0) rotateZ(calc(var(--flip-z) * .35)) rotateY(362deg); }
+      76% { transform:translate3d(calc(var(--flip-x) * .16),0,0) rotateZ(calc(var(--flip-z) * .12)) rotateY(355deg); }
+      90% { transform:rotateY(361deg); }
+      100% { transform:none; }
+    }
+    .index { font:11px ui-monospace,monospace; color:var(--muted); }
+    .back .index { color:rgba(242,240,234,.64); }
+    .title { font-size:23px; font-weight:800; letter-spacing:-.04em; }
+    .small .title { font-size:19px; }
+    .status { color:var(--muted); font-size:13px; }
+    .back .status { color:rgba(242,240,234,.72); }
+    .action { display:flex; align-items:center; justify-content:space-between; margin:-17px; margin-top:10px; padding:10px 14px; background:var(--orange); font:12px ui-monospace,monospace; }
+    .back .action { background:rgba(255,77,0,.18); color:#ff966b; }
+    .dot { width:7px; height:7px; background:var(--orange); position:absolute; right:18px; top:20px; }
+    .controls { display:flex; gap:8px; flex-wrap:wrap; margin:24px 0 0; align-items:center; }
+    button { appearance:none; border:1px solid var(--ink); background:var(--white); color:var(--ink); min-height:38px; padding:0 13px; font:12px ui-monospace,monospace; cursor:pointer; }
+    button.primary { background:var(--ink); color:var(--paper); }
+    label { color:var(--muted); font-size:12px; }
+    input { accent-color:var(--orange); vertical-align:middle; }
+    .note { margin-top:18px; color:var(--muted); font-size:12px; line-height:1.7; }
+    @media (min-width:720px) { main { padding-top:38px; } .grid { gap:18px; } .card { min-height:166px; } .card.primary { min-height:190px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="brand">HENU <b>·</b> KIT</div><div class="menu">☰</div></header>
+  <section class="intro"><div class="eyebrow">WORKBENCH / 01</div><h1>继续上次的工作</h1><p class="sub">首页卡片会偶尔翻出一条短信息，然后自动回到原来的入口。</p></section>
+  <section class="grid" id="cards">
+    <article class="card primary" data-id="practice"><div class="inner"><div class="face front"><div><div class="index">01 / LAST VISIT</div><div class="title">智能刷题</div></div><div class="action"><span>继续进入</span><span>→</span></div></div><div class="face back"><div><div class="index">01 / QUICK NOTE</div><div class="title">学习模块</div></div><div class="status">从上次的位置继续，随时可以返回。</div><div class="action"><span>自动提示</span><span>×</span></div></div></div></article>
+    <article class="card small" data-id="library"><div class="inner"><div class="face front"><div class="index">02</div><div class="title">资料库</div><div class="status">资料与笔记</div></div><div class="face back"><div><div class="index">02 / QUICK NOTE</div><div class="title">资料库</div></div><div class="status">把常用资料放在手边。</div></div></div></article>
+    <article class="card small" data-id="food"><div class="inner"><div class="face front"><div class="index">03</div><div class="title">美食榜</div><div class="status">校园吃什么</div></div><div class="face back"><div><div class="index">03 / QUICK NOTE</div><div class="title">美食榜</div></div><div class="status">今天也可以换个口味。</div></div></div></article>
+    <article class="card small" data-id="campus"><div class="inner"><div class="face front"><div class="index">04</div><div class="title">校园互助</div><div class="status">同学正在分享</div></div><div class="face back"><div><div class="index">04 / QUICK NOTE</div><div class="title">校园互助</div></div><div class="status">看看附近的新消息。</div></div></div></article>
+    <article class="card small" data-id="career"><div class="inner"><div class="face front"><div class="index">05</div><div class="title">求职雷达</div><div class="status">机会与方向</div></div><div class="face back"><div><div class="index">05 / QUICK NOTE</div><div class="title">求职雷达</div></div><div class="status">为下一步留意一个机会。</div></div></div></article>
+  </section>
+  <div class="controls"><button class="primary" id="one">翻一张</button><button id="two">翻两张</button><label><input id="auto" type="checkbox" checked> 自动偶尔翻转</label></div>
+  <p class="note">预览规则：首次等待 18–28 秒，之后每 35–70 秒触发一次。只翻小卡片，少量概率分时翻两张。翻转停留约 1.5–2.4 秒，主卡片保持稳定。</p>
+</main>
+<script>
+  // The large last-visit card stays stable. Only the four small cards can reveal a note.
+  const cards=[...document.querySelectorAll('.card.small')];
+  let busy=new Set(); let timer; let auto=document.querySelector('#auto');
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function flip(card){
+    if(busy.has(card)) return;
+    busy.add(card);
+    const direction=Math.random()<.5?-1:1;
+    card.style.setProperty('--flip-x', `${direction*(1+Math.random()*2)}px`);
+    card.style.setProperty('--flip-z', `${direction*(.25+Math.random()*.5)}deg`);
+    card.style.setProperty('--flip-lift', `${-(1+Math.random()*3)}px`);
+    card.classList.add('turning','flip');
+    await wait(880);
+    await wait(1500+Math.random()*900);
+    card.classList.remove('flip');
+    card.classList.add('settling');
+    await wait(880);
+    card.classList.remove('turning','settling');
+    card.style.setProperty('--flip-x','0px');
+    card.style.setProperty('--flip-z','0deg');
+    card.style.setProperty('--flip-lift','0px');
+    busy.delete(card);
+  }
+  async function trigger(count=1){
+    const pool=cards.filter(c=>!busy.has(c));
+    pool.sort(()=>Math.random()-.5);
+    pool.slice(0,count).forEach((c,i)=>setTimeout(()=>flip(c),i*(520+Math.random()*280)));
+  }
+  let firstSchedule=true;
+  function schedule(){
+    clearTimeout(timer); if(!auto.checked) return;
+    const delay=firstSchedule ? 18000+Math.random()*10000 : 35000+Math.random()*35000;
+    firstSchedule=false;
+    timer=setTimeout(()=>{ trigger(Math.random()<.2?2:1); schedule(); },delay);
+  }
+  document.querySelector('#one').onclick=()=>trigger(1);
+  document.querySelector('#two').onclick=()=>trigger(2);
+  auto.onchange=schedule; schedule();
+</script>
+</body>
+</html>

@@ -655,6 +655,9 @@ final class KitTrack {
             if (nowMs - combo[i] <= COMBO_MS) combo[retained++] = combo[i];
         }
         comboSize = retained;
+        // Keep the rolling buffer bounded even if a caller delivers an
+        // unusually dense stream of taps while the celebration is resetting.
+        if (comboSize >= combo.length) comboSize = 0;
         combo[comboSize++] = nowMs;
         if (comboSize == combo.length) {
             comboSize = 0;

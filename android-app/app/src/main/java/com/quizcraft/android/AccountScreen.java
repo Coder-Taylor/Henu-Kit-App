@@ -29,18 +29,18 @@ public final class AccountScreen {
         TextView title = UiKit.text(context, "我的", 29, UiKit.INK, true);
         UiKit.margin(title, context, 0, 10, 0, 0);
         page.addView(title);
-        TextView intro = UiKit.text(context, "账户入口已经预留，登录协议对齐后即可接入。", 14, UiKit.MUTED, false);
+        TextView intro = UiKit.text(context, "登录沿用 HENU Kit 的网页会话，成功后可直接访问各个模块。", 14, UiKit.MUTED, false);
         UiKit.margin(intro, context, 0, 0, 0, 18);
         page.addView(intro);
 
         LinearLayout accountCard = UiKit.column(context, 18);
         accountCard.setBackground(UiKit.background(UiKit.PAPER_RAISED, UiKit.LINE, 0, 0, context));
-        TextView status = UiKit.mono(context, "ACCOUNT / PENDING", 11, UiKit.ACCENT_TEXT);
+        TextView status = UiKit.mono(context, "ACCOUNT / WEB SESSION", 11, UiKit.ACCENT_TEXT);
         accountCard.addView(status);
         TextView prompt = UiKit.text(context, "登录 / 注册", 22, UiKit.INK, true);
         UiKit.margin(prompt, context, 0, 12, 0, 4);
         accountCard.addView(prompt);
-        TextView hint = UiKit.text(context, "当前暂不接入旧的学号密码。登录接口已留好位置。", 13, UiKit.MUTED, false);
+        TextView hint = UiKit.text(context, "使用 henukit.cn 的真实登录页，Cookie 会保留在应用会话中。", 13, UiKit.MUTED, false);
         accountCard.addView(hint);
         TextView login = UiKit.button(context, "打开登录入口", true);
         UiKit.margin(login, context, 0, 16, 0, 0);
@@ -52,7 +52,8 @@ public final class AccountScreen {
         TextView section = UiKit.mono(context, "设置", 11, UiKit.MUTED);
         UiKit.margin(section, context, 0, 28, 0, 8);
         page.addView(section);
-        addRow(context, page, "账户中心", "后端对齐后开放", "/account", listener, false);
+        addRow(context, page, "账户中心", "打开 HENU Kit 网页账户和会话",
+                "/api/v1/auth/login?return_to=/account", listener, false);
         addRow(context, page, "设置", "调整 HENU Kit 的使用偏好", "/settings", listener, false);
         addRow(context, page, "关于 HENU Kit", "项目介绍、版本和交流群", "/about", listener, false);
         addRow(context, page, "检查更新", "获取最新 HENU Kit APK", null, listener, true);

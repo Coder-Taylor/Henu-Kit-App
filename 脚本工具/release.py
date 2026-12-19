@@ -5,7 +5,7 @@ if not TOKEN:
     raise SystemExit("GITEE_TOKEN is required")
 OWNER = "taylorchengitee"
 REPO = "Android-exam-solving-assistant"
-VERSION = "3.6.000"
+VERSION = "3.7.000"
 
 apk_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
     "..", "android-app", "app", "build", "outputs", "apk", "release")
