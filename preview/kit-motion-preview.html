@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HENU Kit 动态轨道预览</title>
+  <style>
+    :root {
+      --paper: #f2f0ea;
+      --paper-raised: #faf9f5;
+      --ink: #161513;
+      --muted: #77716a;
+      --accent: #ff4d00;
+      --line: rgba(22, 21, 19, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      color: var(--ink);
+      background: #ddd9d1;
+      font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+    }
+    .phone {
+      width: min(432px, 100%);
+      min-width: 0;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid rgba(22, 21, 19, .18);
+      box-shadow: 12px 16px 0 rgba(22, 21, 19, .12);
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em; }
+    .eyebrow { color: var(--accent); font-size: 11px; }
+    h1 { margin: 8px 0 0; font-size: 25px; line-height: 1; }
+    .status { color: var(--muted); font-size: 11px; }
+    .stage { padding: 16px 16px 0; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 184px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 10px 2px 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 16px;
+    }
+    button {
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      padding: 10px 14px;
+      color: var(--paper-raised);
+      background: var(--ink);
+      font: 12px ui-monospace, SFMono-Regular, Consolas, monospace;
+      cursor: pointer;
+    }
+    button.secondary { color: var(--ink); background: transparent; }
+    .screen { position: relative; }
+    #target {
+      position: absolute; left: 29%; transform: translateX(-50%); top: 0; bottom: 0;
+      width: 56px; background: transparent; padding: 0; touch-action: manipulation;
+      border: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    #target.hint, #target:hover { background: #ff4d0009; border-inline: 1px dashed #ff4d0055; }
+    #target.flash { background: #ff4d0026; }
+    .meter { display: flex; align-items: center; font-size: 12px; gap: 12px; margin: 2px 16px 18px; }
+    #ticks { display: flex; flex: 1; gap: 4px; }
+    #ticks i { height: 6px; flex: 1; background: var(--line); }
+    #ticks .on { background: var(--accent); }
+    select {
+      min-width: 0; flex: 1; border: 1px solid var(--ink); border-radius: 0;
+      padding: 0 8px; background: var(--paper-raised); color: var(--ink); font-size: 13px;
+    }
+    .words {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      padding: 0 16px 14px; color: #625d57; font-size: 12px;
+    }
+    .words button { padding: 7px 9px; border-color: #bcb7ad; font-size: 11px; }
+    .words button:hover, button.secondary:focus-visible { color: var(--paper); background: var(--ink); }
+    .notes { padding: 13px 16px 16px; border-top: 1px solid var(--line); color: #625d57; font-size: 12px; line-height: 1.8; }
+    .notes strong, #reward { color: var(--ink); }
+    #reward { font-weight: 600; }
+    #haptic { color: #ab3907; }
+    #state { white-space: nowrap; }
+    @media (max-width: 400px) {
+      body { padding: 8px; }
+      button { padding-inline: 9px; }
+      .controls { gap: 5px; flex-wrap: wrap; }
+      select { min-width: 118px; height: 40px; }
+      #play { flex-grow: 1; }
+      .meter { gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <header class="head">
+      <div>
+        <div class="eyebrow mono">HENU KIT / MOTION</div>
+        <h1>动态轨道预览</h1>
+      </div>
+      <div class="status mono" id="state">RUNNING</div>
+    </header>
+    <section class="stage">
+      <div class="screen">
+        <canvas id="track" aria-label="空心小球在随机柱子和像素单词上跳跃"></canvas>
+        <button id="target" class="hint" aria-label="双击小球跳跃区，触发彩蛋"></button>
+      </div>
+      <div class="caption mono">
+        <span id="reward" aria-live="polite">双击虚线区域</span>
+        <span id="haptic"></span>
+        <span id="counter"></span>
+      </div>
+    </section>
+    <div class="meter">
+      <span>30 秒挑战</span>
+      <div id="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span id="score" class="mono">0 / 7</span>
+    </div>
+    <div class="controls">
+      <button id="pause">暂停</button>
+      <button id="restart" class="secondary">重新开始</button>
+      <select id="mode" aria-label="选择下次双击的彩蛋">
+        <option value="random">随机彩蛋</option>
+        <option value="rocket">01 · 火箭升空</option>
+        <option value="wings">02 · 机械双翼</option>
+        <option value="twins">03 · 双生分身</option>
+        <option value="lightning">04 · 闪电放电</option>
+        <option value="heart">05 · 像素爱心</option>
+        <option value="planet">06 · 行星光环</option>
+        <option value="melody">07 · 跳动音符</option>
+        <option value="spring">08 · 弹簧起跳</option>
+        <option value="bloom">09 · 花瓣盛开</option>
+        <option value="chute">10 · 降落伞</option>
+        <option value="focus">11 · 相机对焦</option>
+        <option value="comet">12 · 彗星焰尾</option>
+        <option value="crown">13 · 加冕时刻</option>
+        <option value="kit">14 · KIT 徽章</option>
+        <option value="shape">15 · 变形滚动</option>
+        <option value="trail">16 · 橙色拖尾</option>
+        <option value="slow">17 · 慢动作</option>
+        <option value="orbit">18 · 卫星环绕</option>
+        <option value="star">19 · 星芒绽放</option>
+        <option value="wave">20 · 像素波纹</option>
+        <option value="graduate">21 · 学士帽</option>
+        <option value="book">22 · 翻开书页</option>
+        <option value="correct">23 · 答题全对</option>
+        <option value="pencil">24 · 铅笔速写</option>
+        <option value="plane">25 · 折纸飞机</option>
+        <option value="rainbow">26 · 雨后彩虹</option>
+        <option value="umbrella">27 · 雨中撑伞</option>
+        <option value="snow">28 · 六角飞雪</option>
+        <option value="lantern">29 · 灯笼流苏</option>
+        <option value="fish">30 · 锦鲤跃起</option>
+        <option value="cat">31 · 猫咪探头</option>
+        <option value="bunny">32 · 兔耳弹跳</option>
+        <option value="ghost">33 · 幽灵出没</option>
+        <option value="butterfly">34 · 蝴蝶振翅</option>
+        <option value="balloon">35 · 热气球</option>
+        <option value="ufo">36 · 飞碟光束</option>
+        <option value="magnet">37 · 磁力吸附</option>
+        <option value="pinwheel">38 · 旋转风车</option>
+        <option value="hourglass">39 · 流沙计时</option>
+        <option value="gift">40 · 礼盒开箱</option>
+      </select>
+      <button id="play" class="secondary">连播</button>
+    </div>
+    <div class="words">
+      <span>试看文字</span>
+      <button class="secondary" id="henu">HENU</button>
+      <button class="secondary" id="kit">KIT</button>
+      <button class="secondary" id="phrase">KEEP IN TOUCH</button>
+    </div>
+    <div class="notes">
+      <strong>双击小球跳跃区，随机触发 40 种彩蛋之一</strong><br>
+      落地后可再抽，30 秒内触发 7 次解锁隐藏动画。每次双击都有闪光提示，支持震动的手机还会轻震。连播从第 21 种开始，不计入挑战。
+    </div>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const canvas = $('track'), ctx = canvas.getContext('2d'), target = $('target');
+    const paper = '#f2f0ea', ink = '#161513', muted = '#77716a', orange = '#ff4d00';
+    const gravity = 720, speed = 100, radius = 10, peak = 84;
+    const names = {};
+    for (const option of $('mode').children) {
+      if (option.value !== 'random') names[option.value] = option.textContent.split(' · ')[1];
+    }
+    const catalog = Object.keys(names);
+    const playlist = catalog.slice(20).concat(catalog.slice(0,20));
+    let bag = [], previewIndex = -1, previewDelay = 0;
+    const shapes = ['三角形', '正方形', '五边形', '六边形', '七边形', '八边形'];
+    const LETTER_SHAPES = {
+      H: ['10001', '10001', '11111', '10001', '10001'],
+      E: ['11111', '10000', '11110', '10000', '11111'],
+      N: ['10001', '11001', '10101', '10011', '10001'],
+      U: ['10001', '10001', '10001', '10001', '11111'],
+      K: ['10001', '10010', '11100', '10010', '10001'],
+      I: ['11111', '00100', '00100', '00100', '11111'],
+      T: ['11111', '00100', '00100', '00100', '00100']
+    };
+    Object.assign(LETTER_SHAPES, {
+      P: ['11110','10001','11110','10000','10000'],
+      O: ['01110','10001','10001','10001','01110'],
+      C: ['01111','10000','10000','10000','01111']
+    });
+    const words = ['HENU', 'KIT', 'HENU', 'KIT', 'HENU', 'KIT', 'KEEP IN TOUCH', 'KIT'];
+    const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const launch = h => Math.sqrt(2 * gravity * h);
+    let width, ground, ballX, terrain, columns, wordIndex, passed;
+    let lift, startLift, velocity, landing, flight, duration, scroll;
+    let effect, lastEffect, sides, shapeAge, impact, impactX, impactY, celebration;
+    let hits, lastTap, running = true, lastFrame, flashes = 0, flashTimer;
+
+    function resize() {
+      width = canvas.clientWidth;
+      ground = canvas.clientHeight - 22;
+      ballX = width * .29;
+      const dpr = Math.min(3, window.devicePixelRatio || 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function wordObstacle(word,x) {
+      const cell = word.includes(' ') ? 2.5 : 5;
+      return {x, width:(word.length*6-1)*cell, height:word.includes(' ') ? 15 : 25, word, cell};
+    }
+
+    function spawn(x) {
+      if (columns > 0) {
+        columns--;
+        terrain.push({x, width:rand(20,60), height:rand(8,34)});
+      } else {
+        const word = words[wordIndex++ % words.length];
+        terrain.push(wordObstacle(word,x));
+        columns = rand(3,5);
+      }
+    }
+
+    function fill() {
+      while (terrain[0].x + terrain[0].width < -ballX) {
+        terrain.shift();
+        passed++;
+      }
+      while (terrain[terrain.length - 1].x < width + 180) {
+        const last = terrain[terrain.length - 1];
+        spawn(last.x + last.width + rand(180,320));
+      }
+    }
+
+    function reset() {
+      stopPreview();
+      bag = [];
+      terrain = [];
+      columns = rand(1,2);
+      wordIndex = passed = flashes = 0;
+      lastFrame = performance.now();
+      lastTap = -Infinity;
+      hits = [];
+      shapeAge = 4;
+      sides = 0;
+      effect = lastEffect = null;
+      impact = 1;
+      celebration = 0;
+      spawn(150);
+      fill();
+      bounce(0);
+      target.classList.add('hint');
+      $('reward').textContent = '双击虚线区域';
+      $('haptic').textContent = '';
+      $('mode').value = 'random';
+      draw();
+    }
+
+    // Solve the descending intersection with the top before starting each flight.
+    function plan() {
+      startLift = lift;
+      flight = landing = 0;
+      const apex = lift + velocity * velocity / (2 * gravity);
+      duration = (velocity + launch(apex)) / gravity;
+      for (const p of terrain) {
+        if (p.height > apex) continue;
+        const contact = (velocity + launch(apex - p.height)) / gravity;
+        const x = scroll * contact;
+        if (x < p.x - radius || x > p.x + p.width + radius) continue;
+        let goal = Math.max(p.x + 4, Math.min(x, p.x + p.width - 4));
+        if (p.word) {
+          // Land on a visible top stroke, including around the spaces in KEEP IN TOUCH.
+          let best = Infinity;
+          for (let i = 0; i < p.word.length; i++) {
+            if (p.word[i] === ' ') continue;
+            const row = LETTER_SHAPES[p.word[i]][0];
+            for (let j = 0; j < 5; j++) {
+              if (row[j] !== '1') continue;
+              const mark = p.x + (6 * i + j + .5) * p.cell;
+              if (Math.abs(mark - x) < best) {
+                best = Math.abs(mark - x);
+                goal = mark;
+              }
+            }
+          }
+        }
+        scroll = goal / contact;
+        duration = contact;
+        landing = p.height;
+        break;
+      }
+    }
+
+    function bounce(floor) {
+      if (effect) {
+        impact = impactX = 0;
+        impactY = floor;
+        effect = null;
+      }
+      lift = floor;
+      scroll = speed;
+      velocity = launch(26);
+      const next = terrain.find(p => p.x > radius);
+      if (!floor && next) {
+        const gap = next.x - radius;
+        if (gap <= 46) velocity = launch(next.height + 22);
+        else if (gap < 89) velocity = gravity * Math.max(25, gap - 28) / (2 * speed);
+      }
+      plan();
+    }
+
+    // Sample without replacement. A new round cannot start with the previous draw.
+    function randomEffect() {
+      if (!bag.length) bag = catalog.slice();
+      const options = bag.length > 1 ? bag.filter(key => key !== lastEffect) : bag;
+      const picked = options[rand(0, options.length-1)];
+      bag.splice(bag.indexOf(picked), 1);
+      return picked;
+    }
+
+    function stopPreview() {
+      previewIndex = -1;
+      $('play').textContent = '连播';
+    }
+
+    function playNext() {
+      if (previewIndex === playlist.length) {
+        stopPreview();
+        return;
+      }
+      const key = playlist[previewIndex++];
+      startJump(key);
+      previewDelay = key === 'shape' ? 4.2 : key === 'slow' ? 2.1 : 1.5;
+      $('play').textContent = '结束';
+    }
+
+    // Reuse the same glyphs and collision code as the normal obstacle course.
+    function previewWord(word) {
+      stopPreview();
+      if (!running) $('pause').onclick();
+      lastTap = -Infinity;
+      effect = null;
+      shapeAge = 4;
+      celebration = 0;
+      impact = 1;
+      terrain = [wordObstacle(word, 56)];
+      columns = rand(3,5);
+      fill();
+      bounce(0);
+      $('reward').textContent = word;
+      draw();
+    }
+
+    function boost(now) {
+      if (effect) return;
+      hits = hits.filter(t => now - t <= 30000);
+      hits.push(now);
+      if (hits.length === 7) {
+        hits = [];
+        celebration = 2.4;
+      }
+      const mode = $('mode').value;
+      lastEffect = mode === 'random' ? randomEffect() : mode;
+      startJump(lastEffect);
+    }
+
+    function startJump(key) {
+      effect = key;
+      let label = names[effect];
+      if (effect === 'shape') {
+        const options = [3,4,5,6,7,8].filter(n => n !== sides);
+        sides = options[rand(0, options.length - 1)];
+        shapeAge = 0;
+        label = shapes[sides - 3] + '滚动';
+      } else {
+        shapeAge = 4;
+      }
+      $('reward').textContent = label;
+      velocity = launch(peak - lift);
+      scroll = speed;
+      const next = terrain.find(p => p.x > radius);
+      if (next) {
+        const gap = next.x - radius;
+        const descent = (velocity + launch(peak - next.height)) / gravity;
+        const total = (velocity + launch(peak)) / gravity;
+        if (gap + radius > speed * descent && gap < speed * total + 28) {
+          scroll = (gap - 28) / total;
+        }
+      }
+      plan();
+    }
+
+    function advance(dt) {
+      if (previewIndex >= 0) {
+        previewDelay -= dt;
+        if (previewDelay <= 0 && !effect) playNext();
+      }
+      impact += dt;
+      celebration = Math.max(0, celebration - dt);
+      shapeAge = Math.min(4, shapeAge + dt);
+      if (effect === 'slow') dt *= .55;
+      while (dt > 0) {
+        const left = duration - flight;
+        const step = Math.min(left, dt);
+        dt -= step;
+        flight += step;
+        const travel = step * scroll;
+        for (const p of terrain) p.x -= travel;
+        impactX -= travel;
+        lift = startLift + (velocity - gravity * flight / 2) * flight;
+        if (step >= left) bounce(landing);
+      }
+      fill();
+    }
+    function wordAt(word, x, y, cell, rowHeight = cell) {
+      for (let i = 0; i < word.length; i++) {
+        if (word[i] === ' ') continue;
+        LETTER_SHAPES[word[i]].forEach((row, r) => {
+          for (let j = 0; j < row.length; j++) {
+            if (row[j] === '1') ctx.fillRect(x + (i*6+j)*cell, y+r*rowHeight, cell+.18, rowHeight+.18);
+          }
+        });
+      }
+    }
+
+    function drawTrack() {
+      ctx.fillStyle = paper;
+      ctx.fillRect(0,0,width,canvas.clientHeight);
+      ctx.fillStyle = 'rgba(22,21,19,.055)';
+      for (let x = 0; x < width; x += 28) ctx.fillRect(x,0,1,canvas.clientHeight);
+      for (let y = 0; y < canvas.clientHeight; y += 28) ctx.fillRect(0,y,width,1);
+      ctx.fillStyle = 'rgba(22,21,19,.35)';
+      ctx.fillRect(0,ground,width,1);
+      for (const p of terrain) {
+        const x = ballX + p.x;
+        if (x > width) break;
+        ctx.fillStyle = ink;
+        if (p.word) {
+          wordAt(p.word, x, ground - p.height, p.cell, p.height/5);
+        } else {
+          ctx.fillRect(x, ground - p.height, p.width, p.height);
+          ctx.fillStyle = orange;
+          ctx.fillRect(x, ground - p.height, p.width, 3);
+        }
+      }
+    }
+
+    function circle(x,y,r) {
+      ctx.beginPath();
+      ctx.arc(x,y,r,0,2*Math.PI);
+    }
+
+    const tau = Math.PI * 2;
+    function path(points, fill, stroke) {
+      ctx.beginPath();
+      for (const [x,y] of points) ctx.lineTo(x,y);
+      if (fill) {
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+    }
+
+    function disc(x,y,r,color) {
+      circle(x,y,r);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    // Coordinates are relative to the ball. Each drawing gets its own saved context.
+    const animations = {
+      // Campus
+      graduate(t,p) {
+        ctx.translate(0,-11-11*p);
+        ctx.rotate(.28*Math.sin(t*tau));
+        path([[-13,0],[13,0],[13,9],[0,6],[-13,9]],ink);
+        path([[-25,-3],[0,-12],[25,-3],[0,5]],ink);
+        const end = 19+7*Math.sin(t*tau);
+        path([[0,-4],[19,-1],[end,10]],null,orange);
+        path([[end,8],[end-3,18],[end+3,18]],orange);
+        disc(0,-4,2.3,orange);
+      },
+      book(t,p) {
+        ctx.translate(0,-17-7*p);
+        for (const sign of [-1,1]) {
+          ctx.save();
+          ctx.scale(sign*(.35+.65*p),1);
+          path([[0,6],[25,1],[25,-16],[0,-10]],ink,ink);
+          path([[0,4],[23,-1],[23,-19],[0,-13]],paper,ink);
+          for (let i=0;i<3;i++) path([[4, -8+i*4],[19,-12+i*4]],null,i?muted:orange);
+          ctx.restore();
+        }
+        const edge=22*Math.cos(t*tau);
+        path([[0,4],[edge,-5],[edge,-22],[0,-13]],paper,orange);
+      },
+      correct(t,p) {
+        ctx.translate(0,-28*p);
+        ctx.rotate(-.12);
+        ctx.fillStyle=paper;
+        ctx.fillRect(-15,-16,30,32);
+        ctx.strokeStyle=ink;
+        ctx.strokeRect(-15,-16,30,32);
+        for(let i=0;i<3;i++) {
+          const y=i*9-9;
+          path([[-2,y],[10,y]],null,muted);
+          if(t>.09+i*.14) path([[-12,y],[-9,y+3],[-5,y-3]],null,orange);
+        }
+        if(t>.5) {
+          ctx.lineWidth=3;
+          path([[18,-7],[24,0],[37,-16]],null,orange);
+        }
+      },
+      pencil(t,p) {
+        const end=62*t-31;
+        ctx.translate(0,-20);
+        ctx.beginPath();
+        for(let x=-31;x<=end;x++) ctx.lineTo(x,4*Math.sin(x*.31));
+        ctx.stroke();
+        ctx.translate(end,4*Math.sin(end*.31));
+        ctx.rotate(.62+.13*Math.sin(t*tau*3));
+        path([[0,0],[-4,-9],[-4,-33],[4,-33],[4,-9]],orange,ink);
+        path([[0,0],[-4,-9],[4,-9]],ink);
+        ctx.fillStyle=paper;
+        ctx.fillRect(-3,-28,6,3);
+      },
+      plane(t,p) {
+        const x=t*112-56, y=-10-21*p;
+        ctx.lineWidth=1.4;
+        for(let i=1;i<=7;i++) {
+          const a=t-i*.07;
+          if(a<0) break;
+          const d=a*112-56, h=-10-21*Math.sin(Math.PI*a);
+          path([[d,h],[d+3,h-1]],null,muted);
+        }
+        ctx.translate(x,y);
+        ctx.rotate(.65*(2*t-1));
+        path([[-16,-10],[19,-5],[-11,13],[-6,1]],paper,ink);
+        path([[19,-5],[-6,1],[-11,13]],orange);
+        path([[19,-5],[-6,1],[-16,-10]],null,ink);
+      },
+      // Weather and festival motifs
+      rainbow(t,p) {
+        ctx.lineWidth=4;
+        for(let i=0;i<3;i++) {
+          ctx.strokeStyle=[ink,orange,muted][i];
+          ctx.beginPath();
+          ctx.arc(0,1,38-6*i,Math.PI,Math.PI*(1+Math.min(1,2.4*t)));
+          ctx.stroke();
+        }
+        for(const s of [-1,1]) {
+          const x=s*34;
+          for(const dx of [-8,0,8]) disc(x+dx,dx?0:-4,dx?5:7,ink);
+          ctx.fillStyle=ink;
+          ctx.fillRect(x-9,0,18,5);
+        }
+      },
+      umbrella(t,p) {
+        for(let i=0;i<10;i++) {
+          const x=(i-4.5)*10;
+          const y=-49+((t*2.1+i*.39)%1)*(Math.abs(x)<30?13:51);
+          path([[x,y],[x-2,y+5]],null,muted);
+        }
+        ctx.rotate(.14*Math.sin(t*tau));
+        path([[0,-39],[0,-8]],null,ink);
+        path([[-28,-16],[-22,-27],[-12,-33],[0,-36],[12,-33],[22,-27],[28,-16],
+              [18,-20],[9,-16],[0,-20],[-9,-16],[-18,-20]],orange,ink);
+        path([[-9,-16],[-6,-30],[0,-36],[6,-30],[9,-16]],null,ink);
+      },
+      snow(t,p) {
+        ctx.rotate(t*Math.PI);
+        for(let i=0;i<6;i++) {
+          ctx.rotate(tau/6);
+          const r=15+17*p;
+          path([[9,0],[r,0]],null,ink);
+          for(let j=0;j<2;j++) {
+            const d=r-3-j*8;
+            path([[d+4,-6],[d,0],[d+4,6]],null,j?orange:ink);
+          }
+          disc(r+6,0,2,orange);
+        }
+      },
+      lantern(t,p) {
+        ctx.rotate(.22*Math.sin(t*tau));
+        path([[0,-40],[0,-18]],null,ink);
+        disc(0,0,19,orange);
+        ctx.save();
+        ctx.scale(.65,1);
+        circle(0,0,19);ctx.strokeStyle=ink;ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle=ink;
+        ctx.fillRect(-10,-20,20,5);
+        ctx.fillRect(-10,15,20,5);
+        for(let i=-2;i<=2;i++) {
+          path([[i*2,20],[i*3+5*Math.sin(t*tau),33-Math.abs(i)]],null,orange);
+        }
+      },
+      fish(t,p) {
+        ctx.rotate(-.6+1.2*t);
+        const tail=9*Math.sin(t*tau*3);
+        path([[-15,0],[-37,tail-12],[-31,tail],[-37,tail+12]],orange,ink);
+        path([[-14,-8],[0,-21],[6,-9]],ink);
+        path([[-23,0],[-10,-11],[8,-12],[21,-5],[24,1],[13,10],[-6,11]],orange,ink);
+        disc(14,-3,3,paper);
+        disc(15,-3,1.6,ink);
+        for(let i=0;i<3;i++) {
+          circle(30+i*7,-5-i*8-6*t,2+i);ctx.strokeStyle=muted;ctx.lineWidth=1.4;ctx.stroke();
+        }
+      },
+      // Creatures
+      cat(t,p) {
+        ctx.rotate(.14*Math.sin(t*tau));
+        for(const s of [-1,1]) {
+          const ear=-21-3*Math.sin(t*tau*s);
+          path([[s*3,-7],[s*15,ear],[s*13,-3]],ink,ink);
+          path([[s*8,-8],[s*13,ear+5],[s*12,-6]],orange);
+          for(let i=-1;i<=1;i++) path([[s*12,2+i*3],[s*26,2+i*7]],null,ink);
+        }
+      },
+      bunny(t,p) {
+        for(const s of [-1,1]) {
+          ctx.save();
+          ctx.translate(s*5,-6);
+          ctx.rotate(s*(.25+.26*Math.sin(t*tau*2)));
+          ctx.scale(1,.6+.4*p);
+          path([[-4,0],[-6,-23],[-3,-33],[1,-36],[5,-31],[6,-21],[4,0]],paper,ink);
+          ctx.fillStyle=orange;
+          ctx.fillRect(-2,-27,4,22);
+          ctx.restore();
+          disc(s*12,5,3.5,orange);
+        }
+      },
+      ghost(t,p) {
+        const sway=4*Math.sin(t*tau*2);
+        ctx.translate(sway,-26*p);
+        ctx.beginPath();
+        ctx.arc(0,-5,15,Math.PI,tau);
+        for(let i=0;i<7;i++) ctx.lineTo(15-5*i+sway,10+5*(i%2));
+        ctx.closePath();
+        ctx.fillStyle=ink;ctx.fill();
+        for(const s of [-1,1]) {
+          disc(s*6,-6,3,paper);
+          disc(s*6+1,-5,1.6,orange);
+        }
+      },
+      butterfly(t,p) {
+        for(const s of [-1,1]) {
+          ctx.save();
+          ctx.scale(s*(.67+.33*Math.sin(4*t*tau)),1);
+          path([[0,0],[18,-22],[34,-25],[38,-17],[33,-4],[17,3]],orange,ink);
+          path([[0,1],[22,0],[30,11],[21,17],[13,15]],ink,ink);
+          disc(27,-13,5,ink);
+          disc(20,8,3,orange);
+          ctx.restore();
+          path([[s*3,-8],[s*8,-22]],null,ink);
+          disc(s*8,-22,2,ink);
+        }
+      },
+      // Inventions and toys
+      balloon(t,p) {
+        ctx.rotate(.13*Math.sin(t*tau));
+        for(const s of [-1,1]) path([[s*7,-5],[s*15,-26]],null,ink);
+        path([[-6,-18],[-17,-32],[-16,-44],[-9,-51],[0,-53],[9,-51],[16,-44],
+              [17,-32],[6,-18]],orange,ink);
+        path([[-2,-18],[-7,-36],[-5,-47],[0,-53],[5,-47],[7,-36],[2,-18]],paper);
+        ctx.fillStyle=ink;ctx.fillRect(-7,-20,14,5);
+      },
+      ufo(t,p) {
+        const x=Math.sin(t*tau)*16;
+        ctx.globalAlpha *= .25;
+        path([[x-7,-30],[x+7,-30],[21,10],[-21,10]],orange);
+        ctx.globalAlpha = Math.min(1,3*p);
+        ctx.translate(x,-35+3*Math.sin(t*tau*2));
+        disc(0,-3,11,paper);ctx.strokeStyle=ink;ctx.stroke();
+        path([[-25,1],[-13,-5],[13,-5],[25,1],[16,6],[-16,6]],ink);
+        for(let i=-2;i<=2;i++) disc(i*8,1,2,(Math.floor(t*12)+i)%2?orange:paper);
+      },
+      magnet(t,p) {
+        ctx.lineWidth=8;
+        ctx.beginPath();
+        ctx.arc(0,0,21,0,Math.PI);
+        ctx.lineTo(-21,-13);ctx.stroke();
+        path([[21,0],[21,-13]],null,orange);
+        for(const s of [-1,1]) {
+          ctx.fillStyle=ink;ctx.fillRect(s*21-4,-20,8,8);
+          for(let i=0;i<3;i++) {
+            const a=(i/3+t*2)%1;
+            ctx.fillRect(s*(21+12*(1-a)*Math.sin(6*i+t*4))-2,-45+a*21,4,5);
+          }
+        }
+      },
+      pinwheel(t,p) {
+        path([[0,-7],[0,-26]],null,ink);
+        ctx.translate(0,-30);
+        ctx.rotate(t*tau*1.5);
+        for(let i=0;i<4;i++) {
+          ctx.rotate(Math.PI/2);
+          path([[0,0],[0,-20],[15,-20]],i%2?orange:ink);
+          path([[0,0],[0,-20],[-6,-8]],i%2?ink:orange);
+        }
+        disc(0,0,3,paper);
+      },
+      hourglass(t,p) {
+        ctx.translate(0,-29);
+        ctx.rotate(Math.PI*Math.min(1,t*4));
+        const a=Math.max(0,(t-.25)/.75);
+        path([[-12,17],[12,17],[0,0],[12,-17],[-12,-17],[0,0]],paper,ink);
+        path([[-9*(1-a),14*(1-a)],[9*(1-a),14*(1-a)],[0,0]],orange);
+        path([[-10,-15],[0,-15+12*a],[10,-15]],orange);
+        ctx.fillStyle=orange;ctx.fillRect(-.8,-15+12*a,1.6,15-12*a);
+        ctx.fillStyle=ink;
+        ctx.fillRect(-15,-20,30,4);ctx.fillRect(-15,16,30,4);
+      },
+      gift(t,p) {
+        const y=7+11*p;
+        ctx.fillStyle=ink;
+        ctx.fillRect(-18,y,36,16);
+        ctx.fillStyle=orange;
+        ctx.fillRect(-3,y,6,16);
+        ctx.translate(-13*p,-9-18*p);
+        ctx.rotate(-.5*p);
+        ctx.fillStyle=orange;
+        ctx.fillRect(-21,-4,42,8);
+        path([[0,-4],[-12,-9],[-10,-16],[0,-4],[10,-16],[12,-9]],null,ink);
+        ctx.fillStyle=ink;ctx.fillRect(-3,-4,6,8);
+      },
+      rocket(t,p) {
+        ctx.rotate(.2 + .8*t);
+        const fire = (14 + 5*Math.sin(t*46))*p;
+        path([[-5,12],[0,12+fire],[5,12]], orange);
+        path([[-2,12],[0,12+fire*.55],[2,12]], paper);
+        for (const side of [-1,1]) {
+          path([[side*8,0],[side*16,9],[side*16,16],[side*6,11]],ink);
+        }
+        path([[-9,12],[-10,-5],[-7,-15],[0,-24],[7,-15],[10,-5],[9,12]],paper,ink);
+        path([[-7,-15],[0,-24],[7,-15]],orange);
+      },
+      wings(t,p) {
+        for (const side of [-1,1]) {
+          ctx.save();
+          ctx.scale(side,1);
+          ctx.rotate(-.16 + .34*Math.cos(t*tau*3));
+          for (let i=0;i<3;i++) {
+            const y = i*6-7, end = 16 + (25-6*i)*p;
+            path([[7,y],[end,y-7],[end-5,y],[7,y+5]], i===1?orange:ink);
+          }
+          ctx.restore();
+        }
+      },
+      twins(t,p) {
+        for (const side of [-1,1]) {
+          const x = side*35*p, y = side*12*Math.sin(t*tau)*p;
+          path([[0,0],[x,y]],null,muted);
+          disc(x,y,8,side===1?ink:orange);
+          disc(x,y,4.5,paper);
+        }
+      },
+      lightning(t,p) {
+        const beat = Math.floor(t*13);
+        ctx.lineJoin = 'round';
+        for (const side of [-1,1]) {
+          const points = [[side*8,0]];
+          for (let i=1;i<=8;i++) {
+            const y = 12*Math.sin(beat*2+side*i*13.5)*p;
+            points.push([side*(8+7*i*p),y]);
+          }
+          ctx.lineWidth = 4;
+          path(points,null,ink);
+          ctx.lineWidth = 1.8;
+          path(points,null,orange);
+        }
+      },
+      heart(t,p) {
+        const rows = ['0110110','1111111','1111111','0111110','0011100','0001000'];
+        for (let i=0;i<5;i++) {
+          const x = (i-2)*19*p, y = -(i%2?21:30)*p + 4*Math.sin(t*tau*2+i);
+          const size = i===2?3:1.65;
+          ctx.fillStyle = i%2?ink:orange;
+          rows.forEach((row,r) => {
+            for (let j=0;j<7;j++) if (row[j]==='1') {
+              ctx.fillRect(x+(j-3.5)*size,y+(r-3)*size,size+.1,size+.1);
+            }
+          });
+        }
+      },
+      planet(t,p) {
+        ctx.rotate(-.45);
+        ctx.scale(1,.32);
+        ctx.lineWidth = 3;
+        circle(0,0,17+13*p);
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+        circle(0,0,23+14*p);
+        ctx.strokeStyle = orange;
+        ctx.stroke();
+        ctx.translate((23+14*p)*Math.cos(t*tau),(23+14*p)*Math.sin(t*tau));
+        ctx.scale(1,1/.32);
+        disc(0,0,3.5,orange);
+      },
+      melody(t,p) {
+        for (let i=0;i<5;i++) {
+          const phase = (t*1.4+i*.2)%1;
+          const x = (i-2)*18*p, y = -34*phase + 4*Math.cos(i+t*tau);
+          ctx.globalAlpha = p*Math.sin(Math.PI*phase);
+          const color = i%2?ink:orange;
+          disc(x,y,4,color);
+          path([[x+3,y],[x+3,y-13],[x+9,y-10]],null,color);
+        }
+      },
+      spring(t,p) {
+        const base = Math.min(radius+lift,12+42*p);
+        const points = [[0,8]];
+        for (let i=0;i<12;i++) points.push([(i%2?1:-1)*9*p,10+(base-12)*i/11]);
+        points.push([0,base]);
+        ctx.lineJoin = 'round';
+        path(points,null,ink);
+        ctx.fillStyle = orange;
+        ctx.fillRect(-14,base-3,28,3);
+      },
+      bloom(t,p) {
+        ctx.rotate(t*Math.PI);
+        for (let i=0;i<8;i++) {
+          ctx.rotate(tau/8);
+          const r = 7*p;
+          disc(11+r,0,r,i%2?paper:orange);
+          ctx.strokeStyle = i%2?ink:orange;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      },
+      chute(t,p) {
+        ctx.rotate(Math.sin(t*tau)*.18);
+        const open = Math.min(1,p*1.8);
+        ctx.scale(open,open);
+        for (const x of [-27,-9,9,27]) path([[0,0],[x,-23]],null,ink);
+        ctx.beginPath();
+        ctx.arc(0,-23,27,Math.PI,tau);
+        ctx.fillStyle = orange;
+        ctx.fill();
+        ctx.save();
+        ctx.scale(.38,1);
+        ctx.beginPath();
+        ctx.arc(0,-23,27,Math.PI,tau);
+        ctx.fillStyle = ink;
+        ctx.fill();
+        ctx.restore();
+        path([[-27,-23],[27,-23]],null,ink);
+      },
+      focus(t,p) {
+        const d = 34 - 16*p;
+        for (let i=0;i<4;i++) {
+          ctx.rotate(Math.PI/2);
+          path([[-d,-d+10],[-d,-d],[-d+10,-d]],null,ink);
+        }
+        ctx.fillStyle = orange;
+        ctx.fillRect(-d-4, (2*t-1)*d, 2*d+8, 2);
+        disc(d-3,-d+3,2.5,orange);
+      },
+      comet(t,p) {
+        ctx.rotate((t-.5)*1.7);
+        for (let i=0;i<5;i++) {
+          const y = (i-2)*4;
+          const length = (72-15*Math.abs(i-2)+Math.sin(t*26+i)*8)*p;
+          path([[-4,y-3],[-length,y+Math.sin(t*15+i)*4],[-4,y+3]],i%2?ink:orange);
+        }
+        for (let i=0;i<8;i++) {
+          const f = (i*.125+t*2)%1;
+          ctx.fillStyle = i%2?ink:orange;
+          ctx.fillRect(-f*83*p,Math.cos(i*4)*13,3,3);
+        }
+      },
+      crown(t,p) {
+        ctx.translate(0,-11-5*p);
+        ctx.rotate(.16*Math.sin(t*tau));
+        path([[-13,0],[-17,-16],[-7,-9],[0,-21],[7,-9],[17,-16],[13,0]],orange,ink);
+        ctx.fillStyle = ink;
+        ctx.fillRect(-13,2,26,3);
+        for (const x of [-17,0,17]) disc(x,x===0?-21:-16,2.5,ink);
+        path([[-3,-6],[0,-10],[3,-6],[0,-2]],paper);
+      },
+      kit(t,p) {
+        ctx.translate(0,-27*p);
+        ctx.rotate((1-p)*-.35);
+        ctx.fillStyle = ink;
+        ctx.fillRect(-36,-13,72,26);
+        ctx.fillStyle = orange;
+        path([[-29,6],[-23,-6],[-17,6]],orange);
+        ctx.fillStyle = paper;
+        wordAt('KIT',-10,-5,2.3,2);
+        path([[-5,13],[0,18],[5,13]],ink);
+      }
+    };
+
+    function extras(t) {
+      const pulse = Math.sin(Math.PI*t);
+      ctx.save();
+      ctx.fillStyle = ctx.strokeStyle = orange;
+      ctx.lineWidth = 2;
+      if (animations[effect]) {
+        ctx.globalAlpha = Math.min(1, pulse*3);
+        ctx.lineJoin = 'round';
+        // Fold attachments away as the ball leaves or meets a surface.
+        const spread = Math.min(1, pulse*3.4);
+        ctx.scale(spread,spread);
+        animations[effect](t,pulse);
+      } else if (effect === 'trail') {
+        for (let i=1; i<=3; i++) {
+          ctx.globalAlpha = (.9 - i*.2)*pulse;
+          circle(-i*10,i*8*(1-2*t),9-i);
+          ctx.stroke();
+        }
+      } else if (effect === 'slow') {
+        ctx.globalAlpha = .8*(1-t);
+        circle(0,0,10+28*t);
+        ctx.stroke();
+        ctx.fillRect(-1,-6,2,6);
+        ctx.fillRect(-1,0,6,2);
+      } else if (effect === 'orbit' || effect === 'star') {
+        const n = effect === 'orbit' ? 2 : 8;
+        ctx.rotate(t * Math.PI * 2);
+        for (let i=0; i<n; i++) {
+          ctx.rotate(2 * Math.PI/n);
+          const x = 10 + pulse*(n===2?16:10);
+          ctx.globalAlpha = pulse;
+          if (n === 2) {
+            circle(x,0,3);
+            ctx.fill();
+          } else ctx.fillRect(x,-1.3, i%2===0?9:4,2.6);
+        }
+      } else if (effect === 'wave') {
+        for (let i=0; i<3; i++) {
+          const p = (2*t + i/3) % 1;
+          ctx.globalAlpha = pulse*(1-p);
+          ctx.strokeRect(-10-26*p,-10-26*p,20+52*p,20+52*p);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawBall() {
+      ctx.save();
+      ctx.translate(ballX,ground - radius - lift);
+      const t = flight/duration;
+      if (effect) extras(t);
+      const morph = Math.min(1, shapeAge/.16, (4-shapeAge)/.55);
+      const r = radius - 1.25;
+      if (morph > 0) {
+        const step = 2*Math.PI/sides;
+        const edges = Math.max(1, Math.round(duration*scroll*sides/65));
+        const turn = Math.min(1,Math.max(0,(t-.025)/.95)) * edges * step;
+        const points = [];
+        let bottom = 0;
+        for (let i=0; i<sides; i++) {
+          const a = turn + (i-.5)*step;
+          const divisions = morph === 1 ? 1 : 16;
+          for (let j=0; j<divisions; j++) {
+            const u = j/divisions;
+            const x = -(1-u)*Math.sin(a) - u*Math.sin(a+step);
+            const y = (1-u)*Math.cos(a) + u*Math.cos(a+step);
+            const d = r*(morph+(1-morph)/Math.hypot(x,y));
+            points.push([x*d, y*d]);
+            bottom = Math.max(bottom, y*d);
+          }
+        }
+        ctx.translate(0,(r-bottom)*Math.max(0,1-lift/10));
+        ctx.beginPath();
+        for (const [x,y] of points) ctx.lineTo(x,y);
+        ctx.closePath();
+      } else {
+        if (effect === 'trail') {
+          const squash = Math.max(0, 1-flight/.1)*.25;
+          ctx.translate(0, radius*squash);
+          ctx.scale(1+squash,1-squash);
+        }
+        circle(0,0,r);
+      }
+      ctx.fillStyle = paper;
+      ctx.fill();
+      ctx.strokeStyle = effect || morph>0 ? orange : muted;
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      if (effect === 'cat' || effect === 'bunny') {
+        ctx.globalAlpha = Math.min(1,3*Math.sin(t*Math.PI));
+        for (const sign of [-1,1]) disc(sign*3.6,-1.5,1.5,ink);
+        path([[-2,2],[2,2],[0,4]],orange);
+      }
+      if (effect === 'slow') {
+        ctx.fillStyle = ink;
+        ctx.fillRect(-1,-6,2,7);
+        ctx.fillRect(0,-1,5,2);
+      }
+      ctx.restore();
+    }
+
+    function draw() {
+      drawTrack();
+      if (impact < .32) {
+        const t = impact/.32;
+        ctx.fillStyle = orange;
+        ctx.globalAlpha = 1-t;
+        for (let i=0; i<6; i++) {
+          const x = ballX + impactX + (i%2?1:-1)*(7+(18+5*i)*t);
+          const y = ground-impactY-2-(34+16*(i%3))*t*(1-t);
+          ctx.fillRect(x-2,y-2,4,4);
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (celebration > 0) {
+        const t = 2.4-celebration;
+        ctx.globalAlpha = Math.min(1,t*6,celebration*3);
+        const unit = Math.min(4, width/56);
+        ctx.fillStyle = ink;
+        wordAt('HENU KIT', (width-47*unit)/2,22,unit);
+        for (let i=0; i<34; i++) {
+          const x = ((i*17.5 + 1) % 34)*width/34;
+          const y = (t*80 + i*49)%145;
+          ctx.fillStyle = i%3 ? orange : ink;
+          if (y<15 || y>48) ctx.fillRect(x,y,3,5);
+        }
+        ctx.globalAlpha = 1;
+      }
+      drawBall();
+      const score = celebration > 0 && !hits.length ? 7 : hits.length;
+      const scoreText = score+' / 7';
+      if ($('score').textContent !== scoreText) {
+        $('score').textContent = scoreText;
+        [...$('ticks').children].forEach((el,i) => el.classList.toggle('on',i<score));
+      }
+      const counter = previewIndex >= 0 ? String(catalog.indexOf(playlist[previewIndex-1])+1).padStart(2,'0')+' / '+catalog.length :
+        celebration > 0 ? 'HENU KIT!' : 'LOOP '+String(passed+1).padStart(2,'0');
+      if ($('counter').textContent !== counter) $('counter').textContent = counter;
+    }
+    function activate(now) {
+      if (!running) return;
+      try { navigator.vibrate?.(18); } catch { /* The flash is always available. */ }
+      $('haptic').textContent = '轻触 × '+(++flashes);
+      target.classList.remove('hint','flash');
+      clearTimeout(flashTimer);
+      target.classList.add('flash');
+      flashTimer = setTimeout(() => target.classList.remove('flash'),170);
+      if (previewIndex >= 0) {
+        stopPreview();
+        effect = null;
+      }
+      boost(now);
+      draw();
+    }
+
+    let down = null;
+    target.addEventListener('pointerdown', e => {
+      if (e.isPrimary && e.button === 0) down = e;
+    });
+    target.addEventListener('pointercancel', () => { down = null; lastTap = -Infinity; });
+    target.addEventListener('pointerup', e => {
+      if (!down || down.pointerId !== e.pointerId) return;
+      const start = down;
+      down = null;
+      const now = performance.now();
+      if (e.timeStamp-start.timeStamp > 350 || Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>14) {
+        lastTap = -Infinity;
+        return;
+      }
+      if (now-lastTap <= 340) {
+        lastTap = -Infinity;
+        activate(now);
+      } else lastTap = now;
+    });
+    target.addEventListener('click', e => {
+      if (e.detail === 0) activate(performance.now());
+    });
+    $('pause').onclick = () => {
+      running = !running;
+      lastFrame = performance.now();
+      lastTap = -Infinity;
+      $('pause').textContent = running ? '暂停' : '继续';
+      $('state').textContent = running ? 'RUNNING' : 'PAUSED';
+    };
+    $('restart').onclick = reset;
+    $('mode').onchange = stopPreview;
+    $('henu').onclick = () => previewWord('HENU');
+    $('kit').onclick = () => previewWord('KIT');
+    $('phrase').onclick = () => previewWord('KEEP IN TOUCH');
+    $('play').onclick = () => {
+      if (previewIndex >= 0) {
+        stopPreview();
+      } else {
+        if (!running) $('pause').onclick();
+        previewIndex = 0;
+        playNext();
+      }
+      draw();
+    };
+    window.addEventListener('resize', () => { resize(); draw(); });
+    function frame(now) {
+      if (running) {
+        while (hits.length && now - hits[0] > 30000) hits.shift();
+        advance(Math.max(0,Math.min(.08,(now-lastFrame)/1000)));
+        draw();
+      }
+      lastFrame = now;
+      requestAnimationFrame(frame);
+    }
+    resize();
+    reset();
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- App-scoped roots avoid the Download/ vs downloads/ case mismatch across Android versions. -->
+    <cache-path name="apk_cache" path="." />
+    <external-files-path name="apk_downloads_ext" path="." />
+</paths>

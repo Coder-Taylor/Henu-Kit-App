@@ -1,0 +1,5 @@
+<resources>
+    <!-- Android 7 launchers use the same fruit and leaf as the adaptive icon. -->
+    <item type="mipmap" name="ic_launcher">@drawable/ic_launcher_legacy</item>
+    <item type="mipmap" name="ic_launcher_round">@drawable/ic_launcher_legacy</item>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "latestVersionCode": 81,
+  "latestVersionName": "3.6.000",
+  "apkUrl": "https://gitee.com/taylorchengitee/Android-exam-solving-assistant/releases/download/v3.6.000/HENU-Kit-3.6.000.apk",
+  "updateMessage": "## HENU Kit 3.6.000\n\n- 普通障碍增加独立尺寸随机，建筑视觉尺寸扩大到 0.68–1.42 倍\n- 小恐龙中的障碍绘制和碰撞边界同步随机，单击小跳仍只够越过低矮障碍\n- 新增 40 个小彩蛋效果，随机效果袋扩展到 99 种\n- 触发大彩蛋时增加一次长震动，长按满能量和释放分别反馈震动\n- 满能量扩散圈扩大到略大于双击范围，蓄力边界缩小到原来的 7/9\n- 底部导航增加滑动指示条和选中项轻微位移动画\n- 设置页底部增加项目源码与 GitHub 反馈入口\n- 保留 3/10 分段填充、按填充量映射跳跃高度和撞墙状态清理"
+}

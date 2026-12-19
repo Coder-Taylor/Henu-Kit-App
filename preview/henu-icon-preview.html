@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HENU Kit · 应用图标对比</title>
+<style>
+:root{--ink:#161513;--muted:#635f5b;--accent:#bc3c00;--rule:#ccc9c3}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e8e6;color:var(--ink);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1160px,94%);margin:22px auto}
+header,nav,label,.bar,.example{display:flex;align-items:center;gap:10px}
+header,.bar,label{justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:13px;margin-bottom:20px}
+h1,h2{margin:0;font-size:16px}
+h1{font-size:24px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+h1 span{color:#ef4d00}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid transparent;background:none;padding:6px 10px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:start}
+aside{padding-right:21px;border-right:1px solid var(--rule);position:sticky;top:14px}
+.bar{padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.bar button{padding:3px 6px;color:var(--muted)}
+.example{justify-content:center;gap:20px;padding:26px 0}
+svg{display:block;border-radius:50%;aspect-ratio:1;width:100%;background:#f2f0ea}
+#big{width:164px}
+#small{display:grid;justify-items:center;gap:12px}
+#small svg:first-child{width:48px}
+#small svg:last-child{width:32px}
+input{display:block;width:100%;margin:9px 0 18px;accent-color:var(--ink)}
+output,.angle{font:600 15px/1.35 Consolas,monospace}
+output{color:var(--accent)}
+p{color:var(--muted);font-size:13px;margin:14px 0 0}
+nav{gap:6px;flex-wrap:wrap;margin:0 0 13px}
+nav button{border-color:var(--rule);font-size:13px}
+nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#angles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#angles button{padding:7px 4px 5px;display:grid;justify-items:center;gap:5px;line-height:1}
+#angles button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#ffffff59}
+#angles svg{width:min(100%,clamp(68px,12.6vh,110px))}
+@media(max-width:960px){.layout{grid-template-columns:235px 1fr;gap:14px}#angles{grid-template-columns:repeat(4,1fr)}#big{width:134px}}
+@media(max-width:660px){
+  .layout{display:block}aside{border:0;padding:0;position:static;display:grid;grid-template-columns:38% 1fr;column-gap:14px}
+  .bar,aside p{grid-column:1/-1}.example{flex-direction:column;gap:8px;padding:0}
+  #big{width:min(108px,95%)}#small{display:flex;gap:6px;align-items:center}
+  .sliders{padding-top:12px}input{margin:5px 0 11px}aside p{margin:2px 0 14px}
+  #angles{gap:3px}nav button{padding:5px 7px}header{margin-bottom:12px}
+}
+</style>
+<main>
+  <header><h1>HENU<span>KIT</span></h1><strong>应用图标对比</strong></header>
+  <div class="layout">
+    <aside>
+      <div class="bar"><h2>当前图标</h2><button id="reset">恢复选定方案</button></div>
+      <div class="example"><div id="big"></div><div id="small"></div></div>
+      <div class="sliders">
+        <label for="degree">顺时针旋转<output id="angleValue"></output></label>
+        <input id="degree" type="range" min="0" max="360" step="1" value="15">
+        <label for="offset">整体下移<output id="offsetValue"></output></label>
+        <input id="offset" type="range" min="-4" max="5" step=".5" value="0">
+        <label for="leaf">叶片额外下移<output id="leafValue"></output></label>
+        <input id="leaf" type="range" min="-4" max="6" step=".5" value="3">
+      </div>
+      <p>点选角度看大图。拖动滑块或使用方向键微调，位移按 108 格画布计算。</p>
+    </aside>
+    <section aria-label="角度对比">
+      <nav aria-label="位置预设"></nav>
+      <div id="angles"></div>
+    </section>
+  </div>
+</main>
+<script>
+const select = id => document.querySelector(id);
+const degree=select('#degree'), offset=select('#offset'), leaf=select('#leaf');
+const angles=[0,15];
+for(let a=30;a<=135;a+=5) angles.push(a);
+const presets=[['A  原位',0,0],['B  整体下移 1.5',1.5,0],['C  整体下移 3',3,0],['D  只移叶片 3',0,3]];
+function icon(angle){
+  return '<svg viewBox="18 18 72 72" aria-hidden="true">'+
+    '<g transform="translate(0 '+offset.value+')">'+
+    '<circle cx="54" cy="57.5" r="24.5" fill="#ff8a00"/>'+
+    '<path d="M37.5,51 Q39,46.8 42.7,44.1" stroke="#FFE1AE" stroke-width="2" stroke-linecap="round" fill="none"/>'+
+    '<path transform="translate(0 '+leaf.value+') rotate('+angle+' 53 31)" fill="#142F25" '+
+    'd="M53,31 C54.5,24.5 60.5,22 68,24.5 C66,31 60,33 53,31 Z"/></g></svg>';
+}
+const choices=angles.map(angle=>{
+  const button=document.createElement('button');
+  button.onclick=()=>{degree.value=angle;render()};
+  select('#angles').append(button);
+  return button;
+});
+const levels=presets.map(([label,dy,extra])=>{
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>{offset.value=dy;leaf.value=extra;render()};
+  select('nav').append(button);
+  return button;
+});
+function render(){
+  select('#angleValue').textContent=degree.value+'°';
+  select('#offsetValue').textContent=offset.value;
+  select('#leafValue').textContent=leaf.value;
+  const mark=icon(degree.value);
+  select('#big').innerHTML=mark;
+  select('#small').innerHTML=mark+mark;
+  for(const [i,button] of levels.entries()){
+    button.setAttribute('aria-pressed',+offset.value===presets[i][1] && +leaf.value===presets[i][2]);
+  }
+  for(const [i,button] of choices.entries()){
+    button.innerHTML=icon(angles[i])+'<span class="angle">'+angles[i]+'°</span>';
+    button.setAttribute('aria-pressed',+degree.value===angles[i]);
+  }
+}
+select('#reset').onclick=()=>{degree.value=15;offset.value=0;leaf.value=3;render()};
+degree.oninput=offset.oninput=leaf.oninput=render;
+render();
+</script>
+</html>

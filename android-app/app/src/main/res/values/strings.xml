@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HENU Kit</string>
+    <string name="track_jump">双击让小球跳高，长按蓄力后松手</string>
+    <string name="track_hint">TAP HERE · DOUBLE / HOLD</string>
+    <string name="toast_loading">正在打开 HENU Kit</string>
+    <string name="dialog_title">退出 HENU Kit</string>
+    <string name="dialog_message">确定要退出 HENU Kit 吗？</string>
+    <string name="dialog_stay">继续使用</string>
+    <string name="dialog_exit">退出应用</string>
+</resources>
