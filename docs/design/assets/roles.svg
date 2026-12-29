@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+<title id="title">HENU Kit 色彩与按钮</title>
+<desc id="desc">纸白、白面、墨黑、灰色和四种橙色。下方展示墨底主按钮与白色次按钮并排留缝，另示范橙色开始操作和中性强调文字。</desc>
+<style>text{font-family:system-ui,"Microsoft YaHei",sans-serif;font-size:16px;fill:#161513}.value{font:15px monospace;fill:#6e6964}.heading{font-size:19px;font-weight:700}.bold{font-weight:700}</style>
+<rect width="960" height="400" fill="#f2f0ea"/>
+<text x="28" y="40" class="heading">纸面与强调色</text>
+<g transform="translate(28 65)">
+<rect x="0.5" y=".5" width="98" height="76" fill="#f2f0ea" stroke="#161513" stroke-opacity=".25"/>
+<rect x="115" width="99" height="77" fill="#fff"/>
+<rect x="230" width="99" height="77" fill="#161513"/>
+<rect x="345" width="99" height="77" fill="#6e6964"/>
+<rect x="460" width="99" height="77" fill="#ff4d00"/>
+<rect x="575" width="99" height="77" fill="#bb3800"/>
+<rect x="690" width="99" height="77" fill="#ff8925"/>
+<rect x="805" width="99" height="77" fill="#ff8a00"/>
+<text y="105">纸白</text><text x="115" y="105">内容面</text><text x="230" y="105">墨黑</text><text x="345" y="105">辅助文字</text>
+<text x="460" y="105">强调</text><text x="575" y="105">文字橙</text><text x="690" y="105">开始操作</text><text x="805" y="105">果实</text>
+<g class="value"><text class="value" y="131">#F2F0EA</text><text class="value" x="115" y="131">#FFFFFF</text><text class="value" x="230" y="131">#161513</text><text class="value" x="345" y="131">#6E6964</text><text class="value" x="460" y="131">#FF4D00</text><text class="value" x="575" y="131">#BB3800</text><text class="value" x="690" y="131">#FF8925</text><text class="value" x="805" y="131">#FF8A00</text></g></g>
+<path d="M28 226H932" stroke="#161513" stroke-opacity=".14"/>
+<text x="28" y="266" class="heading">主次有别，按钮留缝</text><text x="488" y="266" class="heading">就绪动作</text><text x="718" y="266" class="heading">数值强调</text>
+<rect x="28" y="292" width="207" height="60" fill="white" stroke="#161513" stroke-opacity=".14"/><rect x="249" y="292" width="223" height="60" fill="#161513"/>
+<rect x="488" y="292" width="214" height="60" fill="#ff8925"/>
+<g text-anchor="middle" class="bold"><text x="131" y="328">继续答题</text><text x="360" y="328" style="fill:#fff">保存并退出</text><text x="595" y="328">开始刷题</text></g>
+<text x="718" y="328">本周合计</text><text x="809" y="328" class="bold" style="fill:#bb3800">2 小时 16 分钟</text></svg>

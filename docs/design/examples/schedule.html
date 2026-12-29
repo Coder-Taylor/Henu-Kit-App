@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程表 · HENU Kit 设计验证</title>
+<style>
+:root{--paper:#f2f0ea;--ink:#161513;--muted:#6e6964;--rule:#16151324;--accent:#ff4d00;--text:#bb3800;--surface:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button{min-height:48px;font:inherit;font-size:14px;font-weight:700;color:inherit;background:none;cursor:pointer;border:0;padding:8px 13px}
+button:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+button:hover{box-shadow:inset 0 0 0 1px var(--text)}
+button:disabled{cursor:default;box-shadow:none;color:var(--muted)}
+button.primary,button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+header{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 16px;position:sticky;top:0;background:linear-gradient(var(--paper) 70%,#f2f0eae0);z-index:2}
+header button{width:48px;padding:2px}
+header svg{display:block}
+h1,h2,h3,p{margin:0}h1{font-size:17px}h2{font-size:18px}h3{font-size:16px}
+small{color:var(--muted);font-size:13px}
+header small{margin-left:auto;font-size:12px}
+main{padding:16px;max-width:1280px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{font-size:24px}
+.top button{border:1px solid var(--rule);background:white}
+.week{display:grid;grid-template-columns:repeat(7,1fr);background:white;border:1px solid var(--rule);margin-bottom:24px}
+.week button{padding:9px 0;font-size:15px;min-width:0}
+.week span{display:block;font-size:12px;font-weight:400}
+.today{box-shadow:inset 0 -3px var(--accent)}
+#label{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.slot{display:flex;gap:14px;align-items:baseline}
+.course{display:flex;flex-direction:column;text-align:left;gap:4px;flex:1;padding:18px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.course span{color:var(--muted);font-size:13px;font-weight:400}
+.course strong{font-size:16px}
+.course[aria-current=true]{position:relative}
+.course[aria-current=true]:before{content:"";background:var(--accent);position:absolute;left:-10px;top:22px;width:3px;height:18px}
+time{font-size:14px;font-weight:600;min-width:50px}
+#info{background:#fff;border:1px solid var(--rule);padding:18px;margin-top:24px}
+#info h2{margin:8px 0}
+#info p{margin:6px 0}
+#info b{color:var(--text);font-size:13px}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.actions button{flex:1;border:1px solid var(--rule);white-space:nowrap}
+#notice{margin:10px 0;color:var(--text);font-size:14px}
+[hidden]{display:none!important}
+#empty{padding:24px 0}
+#empty p{margin:8px 0 16px}
+aside{display:none}
+@media(min-width:900px) and (orientation:landscape){
+ body{display:grid;grid-template-columns:165px 1fr}
+ aside{display:flex;flex-direction:column;gap:22px;padding:26px 18px;background:white;min-height:100vh}
+ aside b{font-size:21px;letter-spacing:-.6px}aside span{border-left:3px solid var(--accent);padding-left:12px;font-weight:700}
+ header{min-height:80px;padding:16px 24px 0}
+ main{padding:18px 24px}
+ .columns{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+ #info{margin:0}#close{display:none}
+}
+@media(max-width:369px){header small{max-width:74px}main{padding:12px}.week{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:no-preference){#info{animation:enter 260ms ease-out}@keyframes enter{from{transform:translateY(10px);opacity:0}}}
+</style>
+<aside><b>HENU KIT</b><small>学习</small><span>课程表</span></aside>
+<div>
+<header><button id="back" aria-label="返回"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#161513"/><path d="M26 14L17 22L26 30" stroke="white" fill="none" stroke-width="2.5"/></svg></button><h1>课程表</h1><small>设计样例 · 模拟数据</small></header>
+<main>
+<div class="top"><div><small>秋季学期 · 第 16 周</small><h2 id="date"></h2></div><button id="today">回到今天</button></div>
+<nav class="week" aria-label="本周日期"></nav>
+<div class="columns">
+<section><div id="label"><h2>当日课程</h2><small id="count"></small></div>
+<div id="list"></div>
+<div id="empty" hidden><h3>当天没有课</h3><p>本周已排课的日期仍可查看。</p><button id="again" class="primary">查看今天</button></div>
+</section>
+<section id="info" aria-live="polite">
+<b id="period"></b><h2 id="title"></h2><p id="room"></p><small id="teacher"></small>
+<div class="actions"><button id="close">收起详情</button><button class="primary" id="save">标记已预习</button></div>
+<div id="notice" role="status"></div>
+</section>
+</div>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const days='一二三四五六日';
+const courses=[
+ [['09:50','11:30','大学英语','综合楼 203','张老师']],
+ [['08:00','09:40','高等数学','教学楼 206','许老师'],['09:50','11:30','数据结构与算法','计算机楼 301','陈老师'],['14:30','16:10','中国近现代史纲要与社会实践专题研讨','综合楼 102','林老师']],
+ [['10:00','11:40','线性代数','教学楼 108','王老师']],
+ [['08:00','09:40','离散数学','教学楼 216','杜老师']],
+ [['14:00','15:40','数据库系统概论','计算机楼 201','周老师']],[],[]];
+let day=1,slot=1;
+const done=new Set(),wide=matchMedia('(min-width:900px) and (orientation:landscape)');
+const key=()=>day+'-'+slot;
+function status(){
+ const ok=done.has(key());
+ $('save').textContent=ok?'撤销预习标记':'标记已预习';
+ $('notice').textContent=ok?'已预习 · 仅本次预览保留':'';
+ const el=$('list').children[slot]?.querySelector('span');
+ if(el)el.textContent=courses[day][slot][3]+(ok?' · 已预习':'');
+}
+function openCourse(i,focus){
+ slot=i;
+ const c=courses[day][i];
+ $('info').hidden=!c;
+ if(!c)return;
+ Array.from($('list').querySelectorAll('button')).forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ $('period').textContent=c[0]+' – '+c[1];$('title').textContent=c[2];$('room').textContent=c[3];$('teacher').textContent=c[4];
+ status();
+ if(focus&&!wide.matches){$('close').focus({preventScroll:true});$('info').scrollIntoView({block:'nearest'})}
+}
+function show(i){
+ day=i; $('date').textContent='12 月 '+(21+i)+' 日 · 周'+days[i];
+ Array.from(document.querySelectorAll('nav button')).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ $('count').textContent=courses[i].length+' 门课';
+ $('empty').hidden=courses[i].length!==0;
+ $('list').replaceChildren();
+ courses[i].forEach((c,j)=>{
+  const row=document.createElement('div');row.className='slot';
+  const t=document.createElement('time');t.textContent=c[0];row.append(t);
+  const btn=document.createElement('button');btn.className='course';
+  const title=document.createElement('strong');title.textContent=c[2];btn.append(title);
+  const room=document.createElement('span');room.textContent=c[3]+(done.has(i+'-'+j)?' · 已预习':'');btn.append(room);
+  btn.onclick=()=>openCourse(j,true);row.append(btn);$('list').append(row);
+ });
+ openCourse(day===1?1:0,false);
+}
+for(let i=0;i<7;i++){
+ const btn=document.createElement('button');btn.innerHTML='<span>周'+days[i]+'</span>'+(21+i);
+ if(i===1){btn.className='today';btn.setAttribute('aria-label','今天，周二 22 日')}
+ btn.onclick=()=>show(i);document.querySelector('nav').append(btn);
+}
+$('close').onclick=()=>{$('info').hidden=true;$('list').children[slot].querySelector('button').focus()};
+$('save').onclick=()=>{if(done.has(key()))done.delete(key());else done.add(key());status()};
+$('back').onclick=()=>{if(!$('info').hidden&&!wide.matches)$('close').click();else location.href='../设计验收与无障碍.md#课程表验证样例'};
+$('today').onclick=$('again').onclick=()=>show(1);
+wide.addEventListener('change',()=>{if(wide.matches)openCourse(slot,false)});
+show(1);
+</script>
+</html>
