@@ -2,9 +2,13 @@
 
 负责求职偏好、简历分析与岗位信息。两端正式入口走网页，Android 原生实现仅用于内测。会员身份由账号服务判定。
 
-- **Android**　[InternalCareerScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/InternalCareerScreen.java)、[CareerApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/CareerApi.java)、[InternalFilePicker](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/InternalFilePicker.java)
-- **iOS / iPadOS**　[WebController](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/WebController.swift)
+Android 3.38.000 [内测布局](../../docs/android/开发交接.md#原生模块迁移边界)　画像页试排画像、简历、搜索、历史四个入口，底部可直接进入后三项。验证画像与历史返回时只渲染当前页回调，勿用真实简历做样例。
+
+- **Android**　[InternalCareerScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/InternalCareerScreen.java)、[CareerApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/CareerApi.java)、[InternalFilePicker](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/InternalFilePicker.java)
+- **iOS / iPadOS**　[WebController](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/WebController.swift)
 - **验收**　分别检查未登录、无会员、会员和依赖异常。用虚构简历验证格式、大小、任务进度和失败后重试。
+
+B-007（Android 3.39.000）主页面保留一组操作入口，进入子页后再显示页签。在简历等子页点左上角或系统返回，应先回求职画像，再回内测目录。
 
 ## 求职雷达模板
 

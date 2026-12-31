@@ -2,9 +2,17 @@
 
 负责榜单、帖子、菜品图片及编辑。两端正式入口走网页，Android 设置内测有原生实现，发帖会公开。
 
-- **Android**　[InternalFoodScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/InternalFoodScreen.java)、[FoodApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/FoodApi.java)、[NativeImageInput](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/NativeImageInput.java)
-- **iOS / iPadOS**　[WebController](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/WebController.swift)
+Android 3.38.000 [内测布局](../../docs/android/开发交接.md#原生模块迁移边界)　首屏可切换图文榜单、文字速览、校区聚焦与价格索引。换版复用已载入的同校区帖子，切校区重新加载。底部可打开我的帖子或发布表单。
+
+- **Android**　[InternalFoodScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/InternalFoodScreen.java)、[FoodApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/FoodApi.java)、[NativeImageInput](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/NativeImageInput.java)
+- **iOS / iPadOS**　[WebController](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/WebController.swift)
 - **验收**　用测试数据检查校区筛选、保留或移除旧图、重复点按和编辑冲突。冲突后重读版本，不能覆盖他人编辑。
+
+## B-008 美食榜缩略图
+
+3.38.002 的经典款在照片返回前显示整块纸色，失败后仍留空。Android 3.39.000 已修。榜单操作集中在底栏，经典款左侧 86 dp。无图、等待和失败都显示校区底色与碗筷，成功后原位裁切。聚焦款共用同一加载逻辑，速览和索引不请求缩略图。
+
+验收时对照同一卡片的标题、校区与点评位置。慢网时换款、换校区、返回，旧图不能盖到新条目上。保留旧图按服务端位置，空地址也不能改变编辑时的位置。实测见[回归清单](../../docs/android/回归清单.md#本轮证据)。
 
 ## 美食榜模板
 

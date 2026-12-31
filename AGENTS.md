@@ -6,7 +6,7 @@ Android 和 iOS / iPadOS 共用 Gitee `taylorchengitee/Henu-Kit-App` 的 `main`�
 
 1. **每轮从磁盘重读本文件和当前平台的 AGENTS.md。** 连续追问、切分支、换人、压缩上下文后也执行。可用 `python -X utf8 脚本工具/check_repo.py --start android` 读取规则与当前交接，按需换成 `ios` 或 `shared`。工具不可用时直接读文件。涉及多个端时分别核对。旧聊天摘要只用来定位任务。
 2. **核对本轮目的。** 区分讨论、记需求、实现、修复、发布。对照用户最新补充和原先已确认的约束，明确哪些行为要保留。用户指出遗漏时，先查原约定和现有实现，再决定是否改动。发现现有规则冲突时记录差异，不把推测当成团队决定。
-3. **开工前查现场。** 读[当前交接](docs/shared/当前工作与交接.md)和下表入口，核对分支、工作区、近期提交及相关未合并请求。区分自己的修改和他人已有的未提交、未跟踪文件。整理仓库时再读 [Gitee 整理计划归档](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/docs/archive/Gitee%E6%95%B4%E7%90%86%E8%AE%A1%E5%88%92.md)。
+3. **开工前查现场。** 读[当前交接](docs/shared/当前工作与交接.md)和下表入口，核对分支、工作区、近期提交及相关未合并请求。区分自己的修改和他人已有的未提交、未跟踪文件。整理仓库时再读 [Gitee 整理计划归档](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/docs/archive/Gitee%E6%95%B4%E7%90%86%E8%AE%A1%E5%88%92.md)。
 4. **按改动查约定。** 视觉或交互先读 [DESIGN.md](DESIGN.md) 与[设计手册](docs/design/README.md)对应章节。业务、接口、数据先查对应功能。涉及多块时再查[双端功能与验收](docs/shared/双端功能与验收.md)、[接口实现对照](docs/shared/接口实现对照.md)和关联决定。保留未被本轮要求改变的单手操作、无障碍、旧数据和平台差异。
 
 | 范围 | 先读 | 发布与边界 |

@@ -19,7 +19,7 @@
 | [原型模板](../preview/README.md#原型模板) | 原型、预览 | [现有实验](../preview/README.md#按实验打开) |
 | [决策模板](shared/设计决策记录.md#决策模板) | 决策、方案 | [已采用的决定](shared/设计决策记录.md#已采用的决定) |
 | [手册与公告模板](shared/图文公告.md#手册与公告模板) | 手册、图文 | [用户正文](android/使用手册.md) · [图文格式](shared/图文公告.md#客户端格式) |
-| [Android 发布模板](android/版本历史.md#android-发布模板) | APK、安卓发布 | [正式六步](../android-app/AGENTS.md#正式发布流程) · [版本记录](android/版本历史.md#近期发布) |
+| [Android 发布模板](android/版本历史.md#android-发布模板) | APK、安卓发布 | [正式六步](../android-app/AGENTS.md#正式发布流程) · [版本记录](android/版本历史.md#近期发布) · [下载验收](android/回归清单.md#下载通道验收) |
 | [安装续期与分发模板](ios/开发交接.md#安装续期与分发模板) | IPA、续期、iOS发布 | [安装说明](../ios-app/安装部署说明.md) · [分发](ios/开发交接.md#发布未签名-ipa) |
 | [冲突模板](../CONTRIBUTING.md#冲突模板) | 冲突、协作 | [并行工作](../CONTRIBUTING.md#并行工作与冲突处理) · [PR](../.gitee/PULL_REQUEST_TEMPLATE.zh-CN.md) |
 | [Agent 模板](../CONTRIBUTING.md#agent-模板) | Agent、Codex、Claude | [执行规则](../AGENTS.md) · [Claude 入口](../CLAUDE.md) |

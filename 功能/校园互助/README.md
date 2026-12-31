@@ -2,9 +2,13 @@
 
 负责互助信息、留言和联系方式交换。两端正式入口走网页，Android 另有原生内测。已接受交换才可展示联系方式。
 
-- **Android**　[InternalCampusScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/InternalCampusScreen.java)、[CampusApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/CampusApi.java)、[NativeImageInput](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/NativeImageInput.java)
-- **iOS / iPadOS**　[WebController](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/WebController.swift)
+Android 3.38.000 [内测布局](../../docs/android/开发交接.md#原生模块迁移边界)　首屏可对照条目、紧凑列表、发布优先和类型索引。换版复用当前类型的条目。详情、留言和交换页收起切换栏。
+
+- **Android**　[InternalCampusScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/InternalCampusScreen.java)、[CampusApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/CampusApi.java)、[NativeImageInput](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/NativeImageInput.java)
+- **iOS / iPadOS**　[WebController](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/WebController.swift)
 - **验收**　分别验证未接受、已接受、拒绝，查看双方可见范围。网络结果未知时保留上下文，不自动重发。
+
+Android 3.39.000 列表保留底部换类型、联系簿和发布。处理交换须先打开自己发布的具体条目，再点“查看交换申请”。用两个不同条目确认申请对应所选条目，不能默认取列表第一条。
 
 ## 校园互助模板
 

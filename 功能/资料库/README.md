@@ -1,10 +1,14 @@
 # 资料库
 
-负责资料搜索、筛选、下载、预览与投稿。Android 正式入口走网页，设置内测走原生。iOS 1.4 源码有原生资料库，投稿仍走网页，尚未分发。
+负责资料搜索、筛选、下载、预览与投稿。Android 正式入口走网页，设置内测走原生。iOS 1.4 测试包提供原生资料库，投稿仍走网页。
 
-- **Android**　[InternalLibraryScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/InternalLibraryScreen.java)、[LibraryApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/LibraryApi.java)、[LibraryDownloader](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/LibraryDownloader.java)、[LibraryUploadClient](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/LibraryUploadClient.java)
-- **iOS / iPadOS**　[Library](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/Library.swift)、[LibraryPages](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/LibraryPages.swift)、[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/API.swift)、[Checks](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/Checks.swift)
+- **Android**　[InternalLibraryScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/InternalLibraryScreen.java)、[LibraryApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/LibraryApi.java)、[LibraryDownloader](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/LibraryDownloader.java)、[LibraryUploadClient](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/LibraryUploadClient.java)
+- **iOS / iPadOS**　[Library](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/Library.swift)、[LibraryPages](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/LibraryPages.swift)、[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/API.swift)、[Checks](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/Checks.swift)
 - **验收**　同组关键词、科目简称与筛选条件核对两端。再测取消、不完整文件、断网重开、已下载文件和旧 PPT。
+
+## Android 内测列表
+
+3.38.000 起目录按科目稳定分配 13 种浅色底，文字保留科目、格式、标题与下载量。列表不请求封面。打开单份详情后才加载图片，保留失败重试。底部可对比经典、速览、聚焦、索引，换版不清空关键词和科目。正式网页与 iOS 的列表展示另验。
 
 ## 资料库模板
 

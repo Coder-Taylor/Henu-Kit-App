@@ -6,7 +6,7 @@
 
 每轮按[公共规则](../AGENTS.md)重新核对当前任务和已有约定。从仓库根目录可运行 `python -X utf8 脚本工具/check_repo.py --start android`。确定操作入口、现有状态来源、退出与恢复路径、涉及的检查程序，再开始修改。
 
-- Java、原生 View 与受控 WebView。包名 `com.quizcraft.android`。SDK 与版本以 [app/build.gradle](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/build.gradle) 为准。保留已有练习、草稿、聊天与更新兼容性。
+- Java、原生 View 与受控 WebView。包名 `com.quizcraft.android`。SDK 与版本以 [app/build.gradle](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/build.gradle) 为准。保留已有练习、草稿、聊天与更新兼容性。
 - 改界面先读 [DESIGN.md](../DESIGN.md)。从[设计手册](../docs/design/README.md)查组件、手势、声触及窗口适配。系统栏、输入法、分屏和草稿纸需一起检查。
 - 改接口先对照[两端实现](../docs/shared/接口实现对照.md)。区分客户端观察和已确认的服务端规则，保留登录与账号隔离。避免改动 `ios-app/`。
 
@@ -18,7 +18,7 @@
 
 ## 验证与交接
 
-在此目录使用 JDK 25 和 Gradle Wrapper。调试包用 `./gradlew.bat :app:assembleDebug`。从 [checks/](https://gitee.com/taylorchengitee/Henu-Kit-App/tree/18b8e18966bce935031a15c31986d656b92b4b92/android-app/checks) 选与变更相关的检查，并记录覆盖范围。
+在此目录使用 JDK 25 和 Gradle Wrapper。调试包用 `./gradlew.bat :app:assembleDebug`。从 [checks/](https://gitee.com/taylorchengitee/Henu-Kit-App/tree/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/checks) 选与变更相关的检查，并记录覆盖范围。
 
 | 变更 | 优先检查 |
 |---|---|
@@ -31,7 +31,7 @@
 
 ## 工程、模块与文档
 
-运行环境和 Debug 构建统一见[工程 README](README.md)，当前 SDK 与版本以 [app/build.gradle](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/build.gradle) 为准；模块、路由、状态与回归入口见[开发交接](../docs/android/开发交接.md)。当前发布版本查[版本历史](../docs/android/版本历史.md)，用户操作查[使用手册](../docs/android/使用手册.md)。本文件维护执行约束及正式发布顺序。
+运行环境和 Debug 构建统一见[工程 README](README.md)，当前 SDK 与版本以 [app/build.gradle](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/build.gradle) 为准；模块、路由、状态与回归入口见[开发交接](../docs/android/开发交接.md)。当前发布版本查[版本历史](../docs/android/版本历史.md)，用户操作查[使用手册](../docs/android/使用手册.md)。本文件维护执行约束及正式发布顺序。
 
 应用启动进入原生工作台，业务网页由受控 WebView 打开 `https://henukit.cn`。原生实验模块只维护一份实现，经设置内测入口验收后，正式入口是否切换须按[迁移边界](../docs/android/开发交接.md#原生模块迁移边界)确认。通用交互与视觉复用设计手册和已有组件，课程表样例不属于已上线业务。
 

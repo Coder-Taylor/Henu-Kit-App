@@ -2,8 +2,8 @@
 
 负责公告、已读状态和版本日志展示。两端已有图文公告，iOS 自 1.3 起支持。改手册不自动修改线上清单。
 
-- **Android**　[AnnouncementScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/AnnouncementScreen.java)、[AnnouncementStore](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/AnnouncementStore.java)、[ChangelogStore](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/ChangelogStore.java)、[VersionScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/VersionScreen.java)
-- **iOS / iPadOS**　[App](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/ios-app/HENUKit/App.swift)
+- **Android**　[AnnouncementScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/AnnouncementScreen.java)、[AnnouncementStore](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/AnnouncementStore.java)、[ChangelogStore](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/ChangelogStore.java)、[VersionScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/VersionScreen.java)
+- **iOS / iPadOS**　[App](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/App.swift)
 - **验收**　核对有图、无图、旧版纯文本、断网缓存与读过后的更新。失败时保留上次有效内容。
 
 ## 公告与日志模板

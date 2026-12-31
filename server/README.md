@@ -1,6 +1,6 @@
 # 应用反馈服务
 
-本目录的 feedback.php 只处理设置页“意见反馈”，不是 henukit.cn 完整后端，也不是题内纠错。字段、错误和客户端判定见[反馈接口](../功能/反馈工单/README.md#设置反馈接口)；题目问题用[刷题纠错](../功能/难度与纠错/README.md#题内纠错)。
+本目录只维护设置页的 `feedback.php`。字段、错误和客户端判定见[反馈接口](../功能/反馈工单/README.md#设置反馈接口)。题目问题用[刷题纠错](../功能/难度与纠错/README.md#题内纠错)，网站后端另见[接口参考](../docs/shared/Android与网站接口参考.md)。
 
 ## 反馈服务模板
 
@@ -13,6 +13,10 @@
 交付　提交 …，部署状态与回退 …，未测 …
 ```
 
-部署到 /srv/web/public/api/feedback.php，客户端地址为 http://47.94.146.53/api/feedback.php。JSON 工单逐件保存到 /srv/web/logs/quizcraft/feedback/，权限 0600；按来源地址节流，过密请求返回 429。
+## 部署与同机服务
+
+部署到 `/srv/web/public/api/feedback.php`。JSON 工单逐件保存到 `/srv/web/logs/quizcraft/feedback/`，权限 `0600`。按来源地址节流，过密请求返回 429。
+
+同一台服务器还提供 Android [备用清单与安装包](../功能/安装与更新/README.md#更新清单与-apk)，由[发布流程](../android-app/AGENTS.md#正式发布流程)维护。调整站点、重定向或关闭 HTTP 前，单独确认旧客户端还能提交反馈。
 
 邮件通过可选 PHP mail() 发送；没有 MTA 时仍保存工单，email_sent=false 不代表提交失败。修改后分别验证字段校验、保存、节流及邮件缺省行为。

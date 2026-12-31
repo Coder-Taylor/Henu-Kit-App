@@ -2,7 +2,7 @@
 
 负责设置页意见反馈与工单回执。Android 客户端连接本仓库[反馈服务](../../server/README.md)，iOS 同等入口待核实。题目问题交给[难度与纠错](../难度与纠错/README.md)。
 
-- **Android**　[FeedbackApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/FeedbackApi.java)、[FeedbackMailComposer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/FeedbackMailComposer.java)、[SettingsScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/18b8e18966bce935031a15c31986d656b92b4b92/android-app/app/src/main/java/com/quizcraft/android/SettingsScreen.java)
+- **Android**　[FeedbackForm](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/FeedbackForm.java)、[FeedbackApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/FeedbackApi.java)、[FeedbackMailComposer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/FeedbackMailComposer.java)、[SettingsScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/SettingsScreen.java)
 - **验收**　在测试环境验证必填条件、节流和保存结果。未配置邮件服务时仍以落盘回执判断。
 
 ## 反馈工单模板
@@ -16,7 +16,9 @@
 
 ## 设置反馈接口
 
-应用反馈独立于题内纠错。POST `http://47.94.146.53/api/feedback.php`，JSON，无登录 Cookie，按来源 20 秒节流、body 最大 128 KiB。实现与部署见[反馈服务](../../server/README.md)。
+应用反馈独立于题内纠错。POST `http://47.94.146.53/api/feedback.php`，JSON，无登录 Cookie，按来源 20 秒节流、body 最大 128 KiB。部署见[反馈服务](../../server/README.md#部署与同机服务)。
+
+Android 的[明文访问配置](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/res/xml/network_security_config.xml)仅允许该 IP。即使[安装包改用 HTTPS](../安装与更新/README.md#f-015-自有域名下载)，设置反馈仍依赖这项配置。移除前需单独迁移反馈接口，并在测试环境核对提交和回执。
 
 | 输入 | 约束 |
 |---|---|
