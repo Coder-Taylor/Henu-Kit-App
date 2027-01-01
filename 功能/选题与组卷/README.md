@@ -2,15 +2,16 @@
 
 负责挑选题库、章节、模式和题量，生成可作答的练习。Android 已交付，iOS 1.3 起支持全套和缓存数，1.5 新增新题，待真机核对。
 
-- **Android**　[PracticePicker](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticePicker.java)、[BankCarousel](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/BankCarousel.java)、[PracticeModeSwitch](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticeModeSwitch.java)、[PracticePapers](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticePapers.java)、[PracticeScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticeScreen.java)、[PracticeApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticeApi.java)
-- **iOS / iPadOS**　[Practice](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/Practice.swift)、[PracticePages](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/PracticePages.swift)、[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/API.swift)
+- **Android**　[PracticePicker](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticePicker.java)、[BankCarousel](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/BankCarousel.java)、[PracticeModeSwitch](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticeModeSwitch.java)、[PracticePapers](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticePapers.java)、[PracticeScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticeScreen.java)、[PracticeApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticeApi.java)
+- **iOS / iPadOS**　[Practice](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/Practice.swift)、[PracticePages](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/PracticePages.swift)、[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/API.swift)
 - **验收**　对比同题库的章节、难度模式、超过 500 题的随机全套和空目录。中途取消不能跳页。
 
 ## 选题与组卷模板
 
-用同一题库版本先测限定题量，再测全套。比较题数和来源，不粘贴题面。
+按任务填写。做搜索时核对命中与选中结果。做组卷时用同一版本先测限定题量，再测全套。不粘贴题面。
 
 ```text
+搜索　输入 …，开关状态 …，预期与实际顺序 …，点选后卡片、ID 和版本 …，清空与返回 …
 题库版本 / 模式 / 章节 …，可用数 …，申请数 …
 实际唯一题数 …，每题来源是否保留 …，取消与失败重进 …
 ```
@@ -37,6 +38,10 @@ iOS 1.5 用相同请求。2026-12-30 实测游客带 `unanswered_only=true` 仍�
 201 的 data 包含 session_id、题库与版本、mode、questions。题目保存 question_id、question_version_id、type（兼容 question_type）、章节、content 和 options；不预取标准答案。excluded_unavailable_count 缺省为 0，repeat_notice 仅新建章节练习显示一次。blank_count/blank_input_mode 的规则见[填空用例](../作答与判题/README.md#多空填空规则与用例)。
 
 拼卷每题的 sourceSession 是 Android 本地字段，不是服务端字段；提交时回到该题来源 session。没有该值时使用顶层 session_id。目录刷新同时保留题库 ID 和版本，空目录或刷新失败不覆盖最近有效目录；首次加载等待只绑定当前页面，取消后不能继续跳转。
+
+## F-016 题库简称与拼音搜索
+
+Android 3.40.000 在“设置 → 内测功能 → 交互试验”新增「题库增强搜索」，默认关闭。开启后，总览搜「毛概」「毛泽东」或 `maozedong` 可找到同一题库。见[匹配规则、代码入口与验收](题库搜索计划.md)。
 
 ## Android 内测
 

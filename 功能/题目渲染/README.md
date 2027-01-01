@@ -2,9 +2,9 @@
 
 负责题面、图片、数学公式、表格与代码排版。两端已有实现，iOS 真机待验。渲染不能改动作答内容或提交状态。
 
-- **Android**　[QuestionContent](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/QuestionContent.java)、[QuestionMarkup](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/QuestionMarkup.java)、[MarkdownRenderer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/MarkdownRenderer.java)、[MathRenderer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/MathRenderer.java)、[QuestionImageLoader](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/QuestionImageLoader.java)、[QuestionImageGallery](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/QuestionImageGallery.java)、[CodeScrollView](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/CodeScrollView.java)
-- **iOS / iPadOS**　[RichText](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/RichText.swift)、[Pictures](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/Pictures.swift)
-- **回归检查**　[MathRendererCheck](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/checks/MathRendererCheck.java)
+- **Android**　[QuestionContent](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/QuestionContent.java)、[QuestionMarkup](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/QuestionMarkup.java)、[MarkdownRenderer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/MarkdownRenderer.java)、[MathRenderer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/MathRenderer.java)、[QuestionImageLoader](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/QuestionImageLoader.java)、[QuestionImageGallery](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/QuestionImageGallery.java)、[CodeScrollView](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/CodeScrollView.java)
+- **iOS / iPadOS**　[RichText](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/RichText.swift)、[Pictures](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/Pictures.swift)
+- **回归检查**　[MathRendererCheck](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/checks/MathRendererCheck.java)
 - **验收**　在窄屏、大字号、长公式、宽表和图片失败下验证。代码横滑与翻题、系统返回互不抢手势。
 
 ## 题目渲染模板
@@ -15,6 +15,10 @@
 内容类型 / 视口 / 字号 …，最长行 …
 换行与滚动 …，缺图或解析失败 …，原答案是否保留 …
 ```
+
+## F-017 语音读题
+
+暂缓。以后重新讨论时再确定朗读范围和语音合成方式。题库搜索不引入 TTS 依赖、权限或设置项。
 
 ## 图片加载
 

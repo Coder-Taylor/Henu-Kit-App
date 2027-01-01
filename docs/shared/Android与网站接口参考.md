@@ -1,6 +1,6 @@
 # Android 与网站接口参考
 
-当前 Android 源码为 3.39.002（249）。协议整理沿用 2026-12-23 至 29 日的记录和官方后端固定提交 [`dff247b`](https://github.com/jry21223/HENU-Kit-DEV/tree/dff247b43e43681a378bddc0cafb9332597fdff4)。前端调用、后端源码和线上部署分别核实。[新题筛选](../../功能/选题与组卷/README.md#创建练习题组)另核对了新版源码和官网选题页，登录组卷仍待实测。早期完整样例可在[整理前正文](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/137731f/docs/shared/接口文档.md)追溯，旧返回值不代表现状。
+当前 Android 源码为 3.40.000（250）。协议整理沿用 2026-12-23 至 29 日的记录和官方后端固定提交 [`dff247b`](https://github.com/jry21223/HENU-Kit-DEV/tree/dff247b43e43681a378bddc0cafb9332597fdff4)。前端调用、后端源码和线上部署分别核实。[新题筛选](../../功能/选题与组卷/README.md#创建练习题组)另核对了新版源码和官网选题页，登录组卷仍待实测。早期完整样例可在[整理前正文](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/137731f/docs/shared/接口文档.md)追溯，旧返回值不代表现状。
 
 ## 原生模块接口
 
