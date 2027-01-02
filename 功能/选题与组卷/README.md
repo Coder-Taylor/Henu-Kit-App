@@ -2,8 +2,8 @@
 
 负责挑选题库、章节、模式和题量，生成可作答的练习。Android 已交付，iOS 1.3 起支持全套和缓存数，1.5 新增新题，待真机核对。
 
-- **Android**　[PracticePicker](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticePicker.java)、[BankCarousel](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/BankCarousel.java)、[PracticeModeSwitch](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticeModeSwitch.java)、[PracticePapers](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticePapers.java)、[PracticeScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticeScreen.java)、[PracticeApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/PracticeApi.java)
-- **iOS / iPadOS**　[Practice](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/Practice.swift)、[PracticePages](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/PracticePages.swift)、[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/API.swift)
+- **Android**　[PracticePicker](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticePicker.java)、[BankCarousel](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/BankCarousel.java)、[PracticeModeSwitch](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticeModeSwitch.java)、[PracticePapers](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticePapers.java)、[PracticeScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticeScreen.java)、[PracticeApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticeApi.java)
+- **iOS / iPadOS**　[Practice](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/Practice.swift)、[PracticePages](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/PracticePages.swift)、[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/API.swift)
 - **验收**　对比同题库的章节、难度模式、超过 500 题的随机全套和空目录。中途取消不能跳页。
 
 ## 选题与组卷模板
@@ -11,7 +11,7 @@
 按任务填写。做搜索时核对命中与选中结果。做组卷时用同一版本先测限定题量，再测全套。不粘贴题面。
 
 ```text
-搜索　输入 …，开关状态 …，预期与实际顺序 …，点选后卡片、ID 和版本 …，清空与返回 …
+搜索　输入 …，目录来源 …，预期与实际顺序 …，点选后卡片、ID 和版本 …，清空与返回 …
 题库版本 / 模式 / 章节 …，可用数 …，申请数 …
 实际唯一题数 …，每题来源是否保留 …，取消与失败重进 …
 ```
@@ -41,7 +41,7 @@ iOS 1.5 用相同请求。2026-12-30 实测游客带 `unanswered_only=true` 仍�
 
 ## F-016 题库简称与拼音搜索
 
-Android 3.40.000 在“设置 → 内测功能 → 交互试验”新增「题库增强搜索」，默认关闭。开启后，总览搜「毛概」「毛泽东」或 `maozedong` 可找到同一题库。见[匹配规则、代码入口与验收](题库搜索计划.md)。
+Android 3.40.001 起，打开“选择题库 → 总览”即可搜简称、拼音或首字母。见[匹配规则、代码入口与验收](题库搜索计划.md)。
 
 ## Android 内测
 

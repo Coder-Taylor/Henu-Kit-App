@@ -2,8 +2,8 @@
 
 负责题库难度和题目纠错回执。Android 已有入口，iOS 已测游客读难度，登录评价和纠错待联调。应用建议归[反馈工单](../反馈工单/README.md)。
 
-- **Android**　[QuestionFeedback](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/QuestionFeedback.java)、[PracticeApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticeApi.java)、[PracticeScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticeScreen.java)
-- **iOS / iPadOS**　[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/API.swift)、[Practice](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/Practice.swift)、[Results](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/ios-app/HENUKit/Results.swift)
+- **Android**　[QuestionFeedback](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/QuestionFeedback.java)、[PracticeApi](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticeApi.java)、[PracticeScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticeScreen.java)
+- **iOS / iPadOS**　[API](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/API.swift)、[Practice](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/Practice.swift)、[Results](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/Results.swift)
 - **验收**　核对匿名阅读、资格不足、重试与版本失配。提交失败保留输入，未获回执不显示已处理。
 
 ## 难度与纠错模板
@@ -38,10 +38,8 @@ POST 发送 bank_id/question_id/question_version_id/category/detail，detail 最
 
 iOS 未见对应状态查询，不能将提交入口视为已支持查回执。
 
-## 交互试验
+## F-005 题内纠错放大镜在关闭时反向旋转
 
-### F-005 题内纠错放大镜在关闭时反向旋转
-
-Android 3.38.001 在“内测功能 → 交互试验”提供“纠错放大镜回转”，默认关闭。[PracticePanelMotion](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticePanelMotion.java) 只在面板开始关闭时通知 [PracticeToolButton](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/c35ccd377b60946ab8d7606329a42456caa1491f/android-app/app/src/main/java/com/quizcraft/android/PracticeToolButton.java)。打开时绕镜片中心顺时针一圈，关闭时从当前角度逆时针复位。
+Android 3.38.001 提供内测试用，3.40.001 起正式启用。旧版开关不再影响动效。[PracticePanelMotion](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticePanelMotion.java) 只在面板开始关闭时通知 [PracticeToolButton](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/PracticeToolButton.java)。打开时绕镜片中心顺时针一圈，关闭时从当前角度逆时针复位。
 
 验收覆盖返回、手势与提交成功关闭，只反转一次；打开中立刻关闭从当前角度原路退回。关帮助说明、提交失败面板仍在时不触发。遵循全局速度，关闭动画直接到终态。

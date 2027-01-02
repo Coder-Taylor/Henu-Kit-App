@@ -2,9 +2,9 @@
 
 **Android 正式包优先从 [Gitee Release](https://gitee.com/taylorchengitee/Henu-Kit-App/releases) 下载。** [自有域名](#f-015-自有域名下载)还在准备中，对外继续分享 Gitee 链接。iOS 手选 IPA，签名续期不升级版本。
 
-- **Android**　[AppConfig](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/AppConfig.java)、[UpdateManager](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/UpdateManager.java)、[UpdateForcePolicy](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/UpdateForcePolicy.java)、[VersionScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/app/src/main/java/com/quizcraft/android/VersionScreen.java)
-- **iOS / iPadOS**　[Signer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/Signer.swift)、[SigningPage](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/SigningPage.swift)、[Pairing](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/Pairing.swift)、[SignerBridge](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/ios-app/HENUKit/SignerBridge.swift)
-- **回归检查**　[UpdateForcePolicyCheck](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/android-app/checks/UpdateForcePolicyCheck.java)
+- **Android**　[AppConfig](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/AppConfig.java)、[UpdateManager](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/UpdateManager.java)、[UpdateForcePolicy](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/UpdateForcePolicy.java)、[VersionScreen](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/app/src/main/java/com/quizcraft/android/VersionScreen.java)
+- **iOS / iPadOS**　[Signer](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/Signer.swift)、[SigningPage](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/SigningPage.swift)、[Pairing](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/Pairing.swift)、[SignerBridge](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/ios-app/HENUKit/SignerBridge.swift)
+- **回归检查**　[UpdateForcePolicyCheck](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/android-app/checks/UpdateForcePolicyCheck.java)
 - **验收**　Android 测旧版覆盖、忽略与强制更新、断网和回退。iOS 用真机分别验证首装、续期和升级，核对旧记录与登录状态。
 
 ## 安装与更新模板
@@ -20,11 +20,11 @@ iOS 配对和网络 …，首装 / 续期 / 升级结果 …
 
 ## 各端发布入口
 
-发布分别用 [Android 六步](../../android-app/AGENTS.md#正式发布流程)和 [iOS 续期与分发模板](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/docs/ios/%E5%BC%80%E5%8F%91%E4%BA%A4%E6%8E%A5.md#安装续期与分发模板)。iOS 的本机连接需配对握手，只有蜂窝网络或开热点无法续期，见[真机记录](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/docs/ios/%E5%BC%80%E5%8F%91%E4%BA%A4%E6%8E%A5.md#验证记录)。
+发布分别用 [Android 六步](../../android-app/AGENTS.md#正式发布流程)和 [iOS 续期与分发模板](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/docs/ios/%E5%BC%80%E5%8F%91%E4%BA%A4%E6%8E%A5.md#安装续期与分发模板)。iOS 的本机连接需配对握手，只有蜂窝网络或开热点无法续期，见[真机记录](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/docs/ios/%E5%BC%80%E5%8F%91%E4%BA%A4%E6%8E%A5.md#验证记录)。
 
 ## 更新清单与 APK
 
-线上版本、下载地址和文件摘要以 [version.json](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/3590a07997d4a0d514fbb256874891a3bfa7a62a/version.json) 为准。[发布记录](../../docs/android/版本历史.md)保留各版源码和清单提交。以下是 Android 3.40.000 的行为。
+线上版本、下载地址和文件摘要以 [version.json](https://gitee.com/taylorchengitee/Henu-Kit-App/blob/6a7650bd4698fc9ce2c2fbd22c485e0ac41946b7/version.json) 为准。[发布记录](../../docs/android/版本历史.md)保留各版源码和清单提交。以下是 Android 3.40.001 的行为。
 
 | 阶段 | 客户端如何选择 |
 |---|---|
@@ -57,5 +57,5 @@ iOS 配对和网络 …，首装 / 续期 / 升级结果 …
 
 1. **先确认分发范围。** 由维护者确认备案、下载域名和用途。建议先只换对外分享链接。是否把自有站点用作应用内首选或备用、是否同时托管 `/version.json`，分别决定。
 2. **再验证固定链接。** 选用子域名后，配置 `download` 的 A 记录、匹配主机名的有效证书和自动续期。用实际下载验证 APK 与同版 Release 一致，再更新对外链接或二维码。仅新增分享链接无需发布客户端。
-3. **应用内切换另行发版。** 3.39.002 和 3.40.000 均不接受新域名。直接替换现有清单里的 `apkUrl` 会让它拒绝整份清单。先通过 Gitee 分发支持新域名的客户端，配套修改 `AppConfig`、`UpdateManager` 和发布流程。若新版需要不同的 `apkUrl`，可给新版单设清单。保留 `main`、`master` 上旧版可读的 Gitee 清单，避免将旧版重定向到新域名。
+3. **应用内切换另行发版。** 截至 3.40.001，客户端仍不接受新域名。直接替换现有清单里的 `apkUrl` 会让它拒绝整份清单。先通过 Gitee 分发支持新域名的客户端，配套修改 `AppConfig`、`UpdateManager` 和发布流程。若新版需要不同的 `apkUrl`，可给新版单设清单。保留 `main`、`master` 上旧版可读的 Gitee 清单，避免将旧版重定向到新域名。
 4. **切换前复核强制更新。** 现有服务器清单沿用 Gitee 的强制更新字段。如果改用受信任的 HTTPS 清单，原本被忽略的字段可能生效。先核实受影响的版本，对照[本地判断结果](../../docs/android/回归清单.md#f-015-更新判断复核)，再完成[下载通道验收](../../docs/android/回归清单.md#下载通道验收)。失败时暂缓切换，对外恢复同版 Gitee 下载，检查旧版仍能更新。不能以跳过证书验证或退回明文作为 HTTPS 验收结果。
